@@ -1,26 +1,27 @@
 // Provider ad policies are self-reported, not guarantees. See docs/streaming-providers.md.
 export const STREAMING_SERVERS = [
   { id: "yapgrid", name: "YapGrid", url: (id: string) => `https://yapgrid.com/embed/movie/${id}?autoplay=0&lang=en` },
-  { id: "nexus", name: "Movies Nexus", url: (id: string) => `https://www.moviesnexus.fun/movie/${id}?autoPlay=0` },
-  { id: "nexus-multi", name: "Nexus Multi-audio", url: (id: string) => `https://www.moviesnexus.fun/movie/${id}?sv=multi-audio&autoPlay=0` },
+  { id: "binge", name: "Binge", url: (id: string) => `https://bingeapi.st/embed/movie/${id}?autoPlay=0` },
+  { id: "vidfast", name: "Vidfast", url: (id: string) => `https://vidfast.vc/movie/{id}?autoPlay=true` },
   { id: "vidcore", name: "VidCore(ads)", url: (id: string) => `https://vidcore.org/embed/movie/${id}?theme=8fba96&autoplay=false` },
-  { id: "vidlink", name: "VidLink(ads)", url: (id: string) => `https://vidlink.pro/movie/${id}?primaryColor=8fba96&secondaryColor=394d3e&autoplay=false` },
+  { id: "embedmaster", name: "EmbedMaster", url: (id: string) => `https://embedmaster.link/movie/${id}` },
 ] as const;
 
 export type StreamingServer = typeof STREAMING_SERVERS[number];
 // TV embeds use TMDB TV IDs followed by the selected season and episode.
 const SERIES_URLS: Record<StreamingServer["id"], (id: string, season: number, episode: number) => string> = {
   yapgrid: (id, season, episode) => `https://yapgrid.com/embed/tv/${id}/${season}/${episode}?autoplay=0&lang=en`,
-  nexus: (id, season, episode) => `https://www.moviesnexus.fun/tv/${id}/${season}/${episode}?autoPlay=0&autoNext=0`,
-  "nexus-multi": (id, season, episode) => `https://www.moviesnexus.fun/tv/${id}/${season}/${episode}?sv=multi-audio&autoPlay=0&autoNext=0`,
+  binge: (id, season, episode) => `https://bingeapi.st/embed/tv/${id}/${season}/${episode}?autoPlay=0&autoNext=0`,
+  vidfast: (id, season, episode) => `https://vidfast.vc/tv/${id}/${season}/${episode}?autoPlay=true`,
   vidcore: (id, season, episode) => `https://vidcore.org/embed/tv/${id}/${season}/${episode}?theme=8fba96&autoplay=false`,
-  vidlink: (id, season, episode) => `https://multiembed.mov/tv/${id}/${season}/${episode}?primaryColor=8fba96&secondaryColor=394d3e&autoplay=false`,
+  embedmaster: (id, season, episode) => `https://embedmaster.link/tv/${id}/${season}/${episode}`,
 };
 export const PLAYER_SANDBOX = "allow-scripts allow-same-origin allow-presentation";
 export const SERVER_STORAGE_KEY = "fellaflix_streaming_provider_v2";
 
 export function getStreamingServer(id: string | null): StreamingServer {
-  return STREAMING_SERVERS.find(server => server.id === id) ?? STREAMING_SERVERS[0];
+  const serverId = id === "nexstream" ? "embedmaster" : id;
+  return STREAMING_SERVERS.find(server => server.id === serverId) ?? STREAMING_SERVERS[0];
 }
 
 export function getMovieEmbedUrl(server: StreamingServer, movieId: string): string | null {

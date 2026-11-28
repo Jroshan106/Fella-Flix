@@ -36,5 +36,6 @@ PeeStream was removed at the user's request. YapGrid is first and is the default
 | VidLink | https://vidlink.pro/ | Documented TMDB movie embed and color parameters; full playback and ad behavior not verified. |
 | VidFast | https://vidfast.vc/ | Documented movie embed and theme parameters; full playback and ad behavior not verified. |
 | Videasy | https://videasy.ws/docs.html | Documented movie iframe endpoint; full playback and ad behavior not verified. |
+| EmbedMaster | https://embedmaster.com/documentation/ | Documents TMDB/IMDb movie and TV embed URLs; full playback and ad behavior not verified. |
 
 All three retain the same iframe sandbox. They are alternatives, not certified ad-free sources; compatibility with the protected frame is not guaranteed.
