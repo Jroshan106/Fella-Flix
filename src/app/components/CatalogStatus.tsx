@@ -30,6 +30,7 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
                 </g>
                 <circle cx="71" cy="117" r="3" fill="#88ab8e" />
               </g>
+<<<<<<< HEAD
               <text x="157" y="118" fill="#2f4233" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="18.5" letterSpacing="-0.4">FellaFLIX</text>
               <g clipPath="url(#loaderSlateClip)">
                 <rect x="62" y="124" width="180" height="114" fill="#2f4233" />
@@ -46,6 +47,16 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
                 <g className="fellaflix-loader-character">
                   <image href="/images/fellaflix-mascot.png" x="101" y="141" width="102" height="102" preserveAspectRatio="xMidYMax meet" />
                 </g>
+=======
+              <circle cx="71" cy="117" r="3" fill="#88ab8e" />
+            </g>
+            <text x="157" y="118" fill="#2f4233" fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif" fontWeight="800" fontSize="18.5" letterSpacing="-0.4"></text>
+            <g clipPath="url(#slateBaseClip)">
+              <rect x="62" y="124" width="180" height="114" fill="#2f4233" />
+              <g fill="#88ab8e">
+                <polygon points="92,124 112,124 92,146 72,146" /><polygon points="132,124 152,124 132,146 112,146" />
+                <polygon points="172,124 192,124 172,146 152,146" /><polygon points="212,124 232,124 212,146 192,146" />
+>>>>>>> 92abb7d15d0cfc42a530a4146ca81845f9dd9e4d
               </g>
             </g>
           </g>
