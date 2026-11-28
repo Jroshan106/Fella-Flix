@@ -5,10 +5,24 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
   </div>;
 
   return <div role="status" aria-label="Loading FellaFLIX" className="fellaflix-loader-overlay">
-    <div className="fellaflix-loader-stage" aria-hidden="true">
+    <div className="fellaflix-loader-stage mode-clapper" aria-hidden="true">
+      <div className="fellaflix-loader-ripples">
+        <span />
+        <span />
+      </div>
       <svg className="fellaflix-loader-ring" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="140" cy="140" r="126" fill="none" stroke="#88ab8e" strokeOpacity="0.2" strokeWidth="4" />
-        <circle className="fellaflix-progress-arc" cx="140" cy="140" r="126" fill="none" stroke="#88ab8e" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="140" cy="140" r="126" fill="none" stroke="#88ab8e" strokeOpacity="0.14" strokeWidth="4" />
+        <g className="fellaflix-reel-ring">
+          <circle cx="140" cy="140" r="133" fill="none" stroke="#88ab8e" strokeOpacity="0.35" strokeWidth="3" strokeDasharray="6 12" strokeLinecap="round" />
+        </g>
+        <circle className="fellaflix-progress-arc" cx="140" cy="140" r="126" fill="none" stroke="url(#fellaflixSageGradient)" strokeWidth="5" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="fellaflixSageGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#a8cbb0" />
+            <stop offset="50%" stopColor="#88ab8e" />
+            <stop offset="100%" stopColor="#4e6e54" />
+          </linearGradient>
+        </defs>
       </svg>
       <div className="fellaflix-loader-emblem">
         <svg viewBox="0 0 300 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -25,18 +39,21 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
               <g className="fellaflix-clapper-arm">
                 <rect x="62" y="96" width="180" height="28" rx="3" fill="#2f4233" />
                 <g clipPath="url(#loaderArmClip)" fill="#88ab8e">
-                  <polygon points="72,96 92,96 112,124 92,124" /><polygon points="112,96 132,96 152,124 132,124" />
-                  <polygon points="152,96 172,96 192,124 172,124" /><polygon points="192,96 212,96 232,124 212,124" />
+                  <polygon points="72,96 92,96 112,124 92,124" />
+                  <polygon points="112,96 132,96 152,124 132,124" />
+                  <polygon points="152,96 172,96 192,124 172,124" />
+                  <polygon points="192,96 212,96 232,124 212,124" />
                 </g>
                 <circle cx="71" cy="117" r="3" fill="#88ab8e" />
               </g>
-<<<<<<< HEAD
               <text x="157" y="118" fill="#2f4233" fontFamily="Inter, sans-serif" fontWeight="800" fontSize="18.5" letterSpacing="-0.4">FellaFLIX</text>
               <g clipPath="url(#loaderSlateClip)">
                 <rect x="62" y="124" width="180" height="114" fill="#2f4233" />
                 <g fill="#88ab8e">
-                  <polygon points="92,124 112,124 92,146 72,146" /><polygon points="132,124 152,124 132,146 112,146" />
-                  <polygon points="172,124 192,124 172,146 152,146" /><polygon points="212,124 232,124 212,146 192,146" />
+                  <polygon points="92,124 112,124 92,146 72,146" />
+                  <polygon points="132,124 152,124 132,146 112,146" />
+                  <polygon points="172,124 192,124 172,146 152,146" />
+                  <polygon points="212,124 232,124 212,146 192,146" />
                 </g>
                 <line x1="62" y1="146" x2="242" y2="146" stroke="#88ab8e" strokeWidth="3" />
                 <line x1="78" y1="176" x2="226" y2="176" stroke="#88ab8e" strokeWidth="3" strokeLinecap="round" />
@@ -47,16 +64,6 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
                 <g className="fellaflix-loader-character">
                   <image href="/images/fellaflix-mascot.png" x="101" y="141" width="102" height="102" preserveAspectRatio="xMidYMax meet" />
                 </g>
-=======
-              <circle cx="71" cy="117" r="3" fill="#88ab8e" />
-            </g>
-            <text x="157" y="118" fill="#2f4233" fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif" fontWeight="800" fontSize="18.5" letterSpacing="-0.4"></text>
-            <g clipPath="url(#slateBaseClip)">
-              <rect x="62" y="124" width="180" height="114" fill="#2f4233" />
-              <g fill="#88ab8e">
-                <polygon points="92,124 112,124 92,146 72,146" /><polygon points="132,124 152,124 132,146 112,146" />
-                <polygon points="172,124 192,124 172,146 152,146" /><polygon points="212,124 232,124 212,146 192,146" />
->>>>>>> 92abb7d15d0cfc42a530a4146ca81845f9dd9e4d
               </g>
             </g>
           </g>
