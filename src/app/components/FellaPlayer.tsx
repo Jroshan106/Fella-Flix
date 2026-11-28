@@ -15,9 +15,17 @@ export default function FellaPlayer({ id, title, server, onNext, season, episode
   const url = season !== undefined ? getSeriesEmbedUrl(server, id, season, episode ?? 0) : getMovieEmbedUrl(server, id);
 
   useEffect(() => {
-    const onFullscreen = () => setExpanded(document.fullscreenElement === container.current);
+    const onFullscreen = () => {
+      if (document.fullscreenElement !== container.current) setExpanded(false);
+    };
     document.addEventListener("fullscreenchange", onFullscreen);
     return () => document.removeEventListener("fullscreenchange", onFullscreen);
+  }, []);
+
+  useEffect(() => {
+    const onPageHide = () => setExpanded(false);
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
   }, []);
 
   useEffect(() => {
@@ -45,7 +53,11 @@ export default function FellaPlayer({ id, title, server, onNext, season, episode
       setExpanded(false);
     } else {
       setExpanded(true);
-      try { await container.current?.requestFullscreen?.(); } catch { /* The expanded layout also works without browser fullscreen. */ }
+      try {
+        await container.current?.requestFullscreen?.();
+      } catch {
+        // The expanded layout also works without browser fullscreen.
+      }
     }
   };
   const reload = () => setAttempt(value => value + 1);
