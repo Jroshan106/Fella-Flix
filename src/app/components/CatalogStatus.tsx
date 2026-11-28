@@ -28,7 +28,7 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
               </g>
               <circle cx="71" cy="117" r="3" fill="#88ab8e" />
             </g>
-            <text x="157" y="118" fill="#2f4233" fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif" fontWeight="800" fontSize="18.5" letterSpacing="-0.4">FellaFLIX</text>
+            <text x="157" y="118" fill="#2f4233" fontFamily="'Plus Jakarta Sans', 'Inter', sans-serif" fontWeight="800" fontSize="18.5" letterSpacing="-0.4"></text>
             <g clipPath="url(#slateBaseClip)">
               <rect x="62" y="124" width="180" height="114" fill="#2f4233" />
               <g fill="#88ab8e">
