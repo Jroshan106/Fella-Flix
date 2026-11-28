@@ -29,6 +29,73 @@ body {
   color: var(--foreground);
 }
 
+.fellaflix-loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: #0d110e;
+  color: #dce8dd;
+}
+
+.fellaflix-badge-wrap {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fellaflix-emblem {
+  width: 176px;
+  height: 176px;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 60%);
+}
+
+.fellaflix-spinner {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgb(136 171 142 / 15%);
+  border-top-color: #88ab8e;
+  border-radius: 9999px;
+  animation: ffSpin 1.4s linear infinite;
+}
+
+.clapper-arm {
+  transform-box: view-box;
+  transform-origin: 64px 124px;
+  animation: clapperSnap 3s ease-in-out infinite;
+}
+
+.fellaflix-loader-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #a8c9ad;
+}
+
+@keyframes ffSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes clapperSnap {
+  0%, 10% { transform: rotate(-16deg); }
+  25%, 65% { transform: rotate(0deg); }
+  85%, 100% { transform: rotate(-16deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fellaflix-spinner,
+  .clapper-arm { animation-duration: 8s; }
+}
+
 @media (max-width: 639px) {
   main:has([data-watch-page]), main:has([data-legal-page]) {
     padding-top: 80px;

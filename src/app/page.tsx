@@ -31,7 +31,7 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
       <h2 className="text-3xl font-bold text-foreground tracking-tight">{title}</h2>
       {viewAllLink && (
         <Link href={viewAllLink} className="text-primary font-semibold hover:underline text-sm mr-2">
-          View All →
+          View All <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_forward_ios" />
         </Link>
       )}
     </div>
