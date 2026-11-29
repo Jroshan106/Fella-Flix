@@ -44,7 +44,7 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
         {data.results.map(movie => <Link key={movie.id} href={movie.type === "series" ? `/watch/series/${movie.id}` : `/watch/${movie.id}`}
           className="group rounded-xl overflow-hidden bg-card shadow-md hover:-translate-y-1 transition-transform">
           <div className="aspect-[2/3] relative bg-black">
-            <Image src={movie.poster_path} alt={movie.title} fill
+            <Image src={movie.poster_path || "/images/no-poster.png"} alt={movie.title} fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover" />
             <UpcomingBadge releaseDate={movie.release_date} kind={movie.type} className="absolute top-2 left-2 z-10" />
           </div>
@@ -55,7 +55,11 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
             </div>
           </div>
         </Link>)}
-      </div> : <p className="py-16 text-center text-foreground/60">No titles found. Try another search or genre.</p>}
+      </div> : <div className="flex flex-col items-center py-10 text-center">
+        <Image src="/images/no-results-light.jpg" alt="No results. Search something else." width={350} height={350} className="no-results-light max-h-80 w-auto object-contain" />
+        <Image src="/images/no-results.jpg" alt="No results. Search something else." width={350} height={350} className="no-results-dark max-h-80 w-auto object-contain" />
+        <p className="mt-4 text-foreground/60">No titles found. Try another search or genre.</p>
+      </div>}
       <Pagination currentPage={page} totalPages={data?.total_pages ?? 0} onPageChange={setPage} />
     </>}
   </div>;

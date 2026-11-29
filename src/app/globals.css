@@ -29,6 +29,11 @@ body {
   color: var(--foreground);
 }
 
+.no-results-dark { display: none; }
+
+:root[data-theme="dark"] .no-results-light { display: none; }
+:root[data-theme="dark"] .no-results-dark { display: block; }
+
 .eyes-loader {
   position: relative;
   display: flex;
