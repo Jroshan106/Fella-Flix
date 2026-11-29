@@ -84,28 +84,6 @@ body {
   justify-content: center;
 }
 
-.fellaflix-loader-ripples {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-}
-
-.fellaflix-loader-ripples span {
-  position: absolute;
-  width: 74%;
-  aspect-ratio: 1;
-  border: 2px solid rgb(136 171 142 / 45%);
-  border-radius: 50%;
-  animation: ffRippleWave 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-}
-
-.fellaflix-loader-ripples span + span {
-  animation-delay: 1s;
-}
-
 .fellaflix-loader-ring {
   position: absolute;
   inset: 0;
@@ -173,11 +151,6 @@ body {
   to { transform: rotate(360deg); }
 }
 
-@keyframes ffRippleWave {
-  0% { transform: scale(0.92); opacity: 0.75; }
-  100% { transform: scale(1.38); opacity: 0; }
-}
-
 @keyframes ffClapperSnap {
   0%, 10% { transform: rotate(-16deg); }
   22% { transform: rotate(1.5deg); }
@@ -201,7 +174,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .fellaflix-progress-arc,
   .fellaflix-reel-ring,
-  .fellaflix-loader-ripples span,
   .fellaflix-clapper-arm,
   .fellaflix-emblem-body,
   .fellaflix-loader-character { animation-duration: 8s; }
