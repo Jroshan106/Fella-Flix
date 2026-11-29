@@ -5,24 +5,10 @@ export function CatalogStatus({ error, retry }: { error?: string; retry: () => v
   </div>;
 
   return <div role="status" aria-label="Loading FellaFLIX" className="fellaflix-loader-overlay">
-    <div className="fellaflix-loader-stage mode-clapper" aria-hidden="true">
-      <div className="fellaflix-loader-ripples">
-        <span />
-        <span />
-      </div>
+    <div className="fellaflix-loader-stage" aria-hidden="true">
       <svg className="fellaflix-loader-ring" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
         <circle cx="140" cy="140" r="126" fill="none" stroke="#88ab8e" strokeOpacity="0.14" strokeWidth="4" />
-        <g className="fellaflix-reel-ring">
-          <circle cx="140" cy="140" r="133" fill="none" stroke="#88ab8e" strokeOpacity="0.35" strokeWidth="3" strokeDasharray="6 12" strokeLinecap="round" />
-        </g>
-        <circle className="fellaflix-progress-arc" cx="140" cy="140" r="126" fill="none" stroke="url(#fellaflixSageGradient)" strokeWidth="5" strokeLinecap="round" />
-        <defs>
-          <linearGradient id="fellaflixSageGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#a8cbb0" />
-            <stop offset="50%" stopColor="#88ab8e" />
-            <stop offset="100%" stopColor="#4e6e54" />
-          </linearGradient>
-        </defs>
+        <circle className="fellaflix-progress-arc" cx="140" cy="140" r="126" fill="none" stroke="#88ab8e" strokeWidth="5" strokeLinecap="round" />
       </svg>
       <div className="fellaflix-loader-emblem">
         <svg viewBox="0 0 300 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
