@@ -45,7 +45,12 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
           className="group rounded-xl overflow-hidden bg-card shadow-md hover:-translate-y-1 transition-transform">
           <div className="aspect-[2/3] relative bg-black">
             <Image src={movie.poster_path || "/images/no-poster.png"} alt={movie.title} fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover" />
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-cover"
+              onError={event => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.srcset = "";
+                event.currentTarget.src = "/images/no-poster.png";
+              }} />
             <UpcomingBadge releaseDate={movie.release_date} kind={movie.type} className="absolute top-2 left-2 z-10" />
           </div>
           <div className="p-3">
