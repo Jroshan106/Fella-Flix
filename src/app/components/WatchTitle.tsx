@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { Movie } from "@/app/data/movies";
 import { useCatalog } from "./useCatalog";
@@ -11,6 +11,8 @@ import FellaPlayer from "./FellaPlayer";
 import SeriesPlayer from "./SeriesPlayer";
 import { UpcomingBadge } from "./UpcomingBadge";
 import { STREAMING_SERVERS, SERVER_STORAGE_KEY, getStreamingServer } from "@/app/data/streaming";
+import { addToHistory } from "@/app/data/saved-titles";
+import { SaveTitleButton } from "./SaveTitleButton";
 
 const subscribe = () => () => {};
 
@@ -29,15 +31,17 @@ export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "serie
     try { localStorage.setItem(SERVER_STORAGE_KEY, selected.id); } catch { /* Storage is optional. */ }
   };
   const nextServer = () => changeServer(STREAMING_SERVERS[(STREAMING_SERVERS.findIndex(item => item.id === server.id) + 1) % STREAMING_SERVERS.length].id);
+  const movie = data?.movie;
+  useEffect(() => { if (movie) addToHistory(movie); }, [movie]);
   if (!mounted) return null;
   if (loading || error) return <CatalogStatus error={error} retry={retry} />;
-  const movie = data?.movie;
   if (!movie) return <CatalogStatus error="This title could not be loaded." retry={retry} />;
 
   return <div data-watch-page className="w-full max-w-7xl mx-auto py-4 sm:py-8">
     <header className="px-4 sm:px-6 mb-4">
       <Link href={kind === "series" ? "/series" : "/movies"} className="inline-flex items-center gap-2 min-h-11 text-sm text-foreground/70 hover:text-primary"><ArrowLeft size={17} />{kind === "series" ? "All series" : "All movies"}</Link>
       <h1 className="text-2xl sm:text-4xl font-black leading-tight mt-1">{movie.title}</h1>
+      <div className="mt-3"><SaveTitleButton movie={movie} /></div>
       <p className="mt-2 text-sm text-foreground/65">{movie.release_date.slice(0, 4) || "Date TBA"} · {kind === "series" ? "TV series" : "Movie"} · ★ {movie.vote_average.toFixed(1)}</p>
       <UpcomingBadge releaseDate={movie.release_date} kind={movie.type} className="mt-3" />
     </header>

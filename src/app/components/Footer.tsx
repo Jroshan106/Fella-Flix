@@ -116,7 +116,8 @@ export function Footer() {
                 <li><Link href="/" className="text-sm text-foreground/70 hover:text-primary transition-colors">Home</Link></li>
                 <li><Link href="/movies" className="text-sm text-foreground/70 hover:text-primary transition-colors">Movies</Link></li>
                 <li><Link href="/series" className="text-sm text-foreground/70 hover:text-primary transition-colors">Series</Link></li>
-                <li><Link href="/request" className="text-sm text-foreground/70 hover:text-primary transition-colors">Request</Link></li>
+                <li><Link href="/history" className="text-sm text-foreground/70 hover:text-primary transition-colors">History</Link></li>
+                <li><Link href="/watch-later" className="text-sm text-foreground/70 hover:text-primary transition-colors">Watch Later</Link></li>
               </ul>
             </div>
             <div>

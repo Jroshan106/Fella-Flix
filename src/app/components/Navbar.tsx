@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Search, Home, Film, Tv, MessageSquarePlus } from "lucide-react";
+import { Search, Home, Film, Tv, History, Bookmark } from "lucide-react";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
@@ -66,7 +66,8 @@ export function Navbar() {
               <Link href="/" className={`text-sm font-medium transition-colors ${pathname === '/' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Home</Link>
               <Link href="/movies" className={`text-sm font-medium transition-colors ${pathname === '/movies' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Movies</Link>
               <Link href="/series" className={`text-sm font-medium transition-colors ${pathname === '/series' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Series</Link>
-              <Link href="/request" className={`text-sm font-medium whitespace-nowrap transition-colors ${pathname === '/request' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Request</Link>
+              <Link href="/history" className={`text-sm font-medium transition-colors ${pathname === '/history' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>History</Link>
+              <Link href="/watch-later" className={`text-sm font-medium whitespace-nowrap transition-colors ${pathname === '/watch-later' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Watch Later</Link>
               
               <ThemeToggle />
             </div>
@@ -128,9 +129,13 @@ export function Navbar() {
             <span className="text-[10px] font-medium">Series</span>
           </Link>
 
-          <Link href="/request" className={`flex flex-col items-center justify-center w-16 h-12 rounded-xl transition-all ${pathname === '/request' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
-            <MessageSquarePlus className={`w-5 h-5 mb-1 ${pathname === '/request' ? 'fill-primary/20' : ''}`} />
-            <span className="text-[10px] font-medium">Request</span>
+          <Link href="/history" className={`flex flex-col items-center justify-center min-w-0 flex-1 h-12 rounded-xl transition-all ${pathname === '/history' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
+            <History className="w-5 h-5 mb-1" />
+            <span className="text-[10px] font-medium">History</span>
+          </Link>
+          <Link href="/watch-later" className={`flex flex-col items-center justify-center min-w-0 flex-1 h-12 rounded-xl transition-all ${pathname === '/watch-later' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
+            <Bookmark className="w-5 h-5 mb-1" />
+            <span className="text-[10px] font-medium">Later</span>
           </Link>
         </div>
       </motion.div>
