@@ -65,7 +65,10 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
               <UpcomingBadge releaseDate={movie.release_date} kind={movie.type} className="absolute top-3 left-3 z-10" />
             </div>
             <div className="p-4 relative z-10 bg-card">
-              <h3 className="font-bold text-card-foreground truncate" title={movie.title}>{movie.title}</h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-bold text-card-foreground truncate" title={movie.title}>{movie.title}</h3>
+                <SaveTitleButton movie={movie} />
+              </div>
               <div className="flex items-center justify-between mt-2">
                 <span className="text-xs text-card-foreground/70">{movie.release_date.split('-')[0]}</span>
                 <div className="flex items-center text-primary">
@@ -75,7 +78,6 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
               </div>
             </div>
           </Link>
-          <div className="absolute right-2 top-2 z-20"><SaveTitleButton movie={movie} /></div>
         </motion.div>
       ))}
     </motion.div>

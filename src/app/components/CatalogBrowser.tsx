@@ -56,13 +56,15 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
             <UpcomingBadge releaseDate={movie.release_date} kind={movie.type} className="absolute top-2 left-2 z-10" />
           </div>
           <div className="p-3">
-            <h2 className="font-bold truncate" title={movie.title}>{movie.title}</h2>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-bold truncate" title={movie.title}>{movie.title}</h2>
+              <SaveTitleButton movie={movie} />
+            </div>
             <div className="flex justify-between mt-2 text-xs text-foreground/70">
               <span>{movie.release_date.slice(0, 4) || "Date TBA"}</span><span>{movie.has_rating === false ? "Unrated" : `★ ${movie.vote_average.toFixed(1)}`}</span>
             </div>
           </div>
         </Link>
-        <div className="absolute right-2 top-2 z-20"><SaveTitleButton movie={movie} /></div>
         </article>)}
       </div> : <div className="flex flex-col items-center py-10 text-center">
         <Image src="/images/no-results-light.jpg" alt="No results. Search something else." width={350} height={350} className="no-results-light max-h-80 w-auto object-contain" />

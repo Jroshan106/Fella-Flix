@@ -23,7 +23,8 @@ export function SaveTitleButton({ movie }: { movie: Movie }) {
       saveToWatchLater(movie);
       setSaved(readSavedTitles(WATCH_LATER_KEY).some(item => String(item.id) === String(movie.id)));
     }}
-    className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-primary/30 bg-background/90 px-3 text-xs font-semibold text-foreground shadow hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
-    <Bookmark size={16} fill={saved ? "currentColor" : "none"} />{saved ? "Saved" : "Watch later"}
+    title={saved ? "Remove from Watch Later" : "Save to Watch Later"}
+    className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-background/90 text-foreground shadow hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
+    <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
   </button>;
 }

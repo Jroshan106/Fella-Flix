@@ -14,6 +14,7 @@ export function Navbar() {
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
   const pathname = usePathname();
+  const showSearch = pathname === "/" || pathname === "/history" || pathname === "/watch-later";
 
   useEffect(() => setMounted(true), []);
 
@@ -48,7 +49,7 @@ export function Navbar() {
             </Link>
             
             <div className="ml-6 flex min-w-0 flex-1 items-center gap-5">
-              <form onSubmit={handleSearch} className="relative flex min-w-0 flex-1 justify-center">
+              {showSearch && <form onSubmit={handleSearch} className="relative flex min-w-0 flex-1 justify-center">
                 <div className="relative w-full max-w-xs">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <Search className="h-4 w-4 text-foreground/40" />
@@ -61,7 +62,7 @@ export function Navbar() {
                     className="block w-full pl-9 pr-3 py-1.5 border border-primary/30 rounded-full bg-card text-sm text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-inner"
                   />
                 </div>
-              </form>
+              </form>}
               <div className="flex shrink-0 items-center justify-end gap-5">
               <Link href="/" className={`text-sm font-medium transition-colors ${pathname === '/' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Home</Link>
               <Link href="/movies" className={`text-sm font-medium transition-colors ${pathname === '/movies' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Movies</Link>
@@ -91,7 +92,7 @@ export function Navbar() {
           </Link>
           <ThemeToggle />
         </div>
-        <form onSubmit={handleSearch} className="relative w-full">
+        {showSearch && <form onSubmit={handleSearch} className="relative w-full">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-4 w-4 text-foreground/40" />
             </div>
@@ -102,7 +103,7 @@ export function Navbar() {
               placeholder="Search movies and series..."
               className="block w-full pl-10 pr-3 py-2.5 border border-primary/30 rounded-xl bg-card text-sm text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary transition-all shadow-inner"
             />
-        </form>
+        </form>}
       </div>
 
       {/* MOBILE FLOATING BOTTOM APP-NAV */}
