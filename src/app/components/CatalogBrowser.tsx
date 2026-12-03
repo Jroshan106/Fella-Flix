@@ -9,6 +9,7 @@ import { CatalogStatus } from "./CatalogStatus";
 import { GenreDropdown } from "./GenreDropdown";
 import { Pagination } from "./Pagination";
 import { UpcomingBadge } from "./UpcomingBadge";
+import { SaveTitleButton } from "./SaveTitleButton";
 
 export default function CatalogBrowser({ kind = "movie", initialQuery = "", initialGenreIds = [] }: {
   kind?: "movie" | "series"; initialQuery?: string; initialGenreIds?: string[];
@@ -41,7 +42,8 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
     {loading || error ? <CatalogStatus error={error} retry={retry} /> : <>
       <p className="mb-5 text-sm text-foreground/60">{data?.total_results.toLocaleString()} results</p>
       {data?.results.length ? <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
-        {data.results.map(movie => <Link key={movie.id} href={movie.type === "series" ? `/watch/series/${movie.id}` : `/watch/${movie.id}`}
+        {data.results.map(movie => <article key={movie.id} className="relative">
+        <Link href={movie.type === "series" ? `/watch/series/${movie.id}` : `/watch/${movie.id}`}
           className="group rounded-xl overflow-hidden bg-card shadow-md hover:-translate-y-1 transition-transform">
           <div className="aspect-[2/3] relative bg-black">
             <Image src={movie.poster_path || "/images/no-poster.png"} alt={movie.title} fill
@@ -59,7 +61,9 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
               <span>{movie.release_date.slice(0, 4) || "Date TBA"}</span><span>{movie.has_rating === false ? "Unrated" : `★ ${movie.vote_average.toFixed(1)}`}</span>
             </div>
           </div>
-        </Link>)}
+        </Link>
+        <div className="absolute right-2 top-2 z-20"><SaveTitleButton movie={movie} /></div>
+        </article>)}
       </div> : <div className="flex flex-col items-center py-10 text-center">
         <Image src="/images/no-results-light.jpg" alt="No results. Search something else." width={350} height={350} className="no-results-light max-h-80 w-auto object-contain" />
         <Image src="/images/no-results.jpg" alt="No results. Search something else." width={350} height={350} className="no-results-dark max-h-80 w-auto object-contain" />

@@ -9,6 +9,7 @@ import { CatalogStatus } from "./components/CatalogStatus";
 import { ArrowRight, Star, PlayCircle } from "lucide-react";
 import Image from "next/image";
 import { UpcomingBadge } from "./components/UpcomingBadge";
+import { SaveTitleButton } from "./components/SaveTitleButton";
 
 const container = {
   hidden: { opacity: 0 },
@@ -42,7 +43,7 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
       className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
     >
       {items.map((movie) => (
-        <motion.div key={movie.id} variants={item}>
+        <motion.div key={movie.id} variants={item} className="relative">
           <Link href={movie.type === "series" ? `/watch/series/${movie.id}` : `/watch/${movie.id}`} className="group block relative rounded-xl overflow-hidden bg-card shadow-md transition-all duration-500 hover:scale-[1.03] hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(143,186,150,0.4)] hover:ring-2 hover:ring-primary/50">
             <div className="aspect-[2/3] relative">
               <Image 
@@ -74,6 +75,7 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
               </div>
             </div>
           </Link>
+          <div className="absolute right-2 top-2 z-20"><SaveTitleButton movie={movie} /></div>
         </motion.div>
       ))}
     </motion.div>

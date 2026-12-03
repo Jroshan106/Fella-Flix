@@ -19,7 +19,10 @@ export function SaveTitleButton({ movie }: { movie: Movie }) {
   }, [movie.id]);
 
   return <button type="button" aria-pressed={saved} aria-label={saved ? `Remove ${movie.title} from Watch Later` : `Save ${movie.title} to Watch Later`}
-    onClick={() => { saveToWatchLater(movie); setSaved(value => !value); }}
+    onClick={() => {
+      saveToWatchLater(movie);
+      setSaved(readSavedTitles(WATCH_LATER_KEY).some(item => String(item.id) === String(movie.id)));
+    }}
     className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-primary/30 bg-background/90 px-3 text-xs font-semibold text-foreground shadow hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
     <Bookmark size={16} fill={saved ? "currentColor" : "none"} />{saved ? "Saved" : "Watch later"}
   </button>;
