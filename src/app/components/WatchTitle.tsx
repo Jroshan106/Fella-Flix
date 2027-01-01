@@ -13,6 +13,8 @@ import { UpcomingBadge } from "./UpcomingBadge";
 import { STREAMING_SERVERS, SERVER_STORAGE_KEY, getStreamingServer } from "@/app/data/streaming";
 import { addToHistory } from "@/app/data/saved-titles";
 import { SaveTitleButton } from "./SaveTitleButton";
+import { readPlayback } from "../data/playback";
+import { SavePosition } from "./SavePosition";
 
 const subscribe = () => () => {};
 
@@ -20,7 +22,13 @@ export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "serie
   const { id } = useParams<{ id: string }>();
   const { data, error, loading, retry } = useCatalog<{ movie: Movie }>(`/api/catalog?id=${encodeURIComponent(id)}&kind=${kind}`);
   const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const [resumeAt] = useState(() => {
+    if (typeof window === "undefined" || kind !== "movie" ||
+        new URLSearchParams(window.location.search).get("resume") !== "1") return 0;
+    return readPlayback().find(entry => String(entry.id) === id)?.seconds ?? 0;
+  });
   const [activeServer, setActiveServer] = useState(() => {
+    if (resumeAt) return "vidcore";
     try { return getStreamingServer(localStorage.getItem(SERVER_STORAGE_KEY)).id; }
     catch { return STREAMING_SERVERS[0].id; }
   });
@@ -48,7 +56,9 @@ export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "serie
 
     <div className="sm:px-6">
       {kind === "series" ? <SeriesPlayer key={id} movie={movie} server={server} onNext={nextServer} /> :
-        <FellaPlayer key={id} id={id} title={movie.title} server={server} onNext={nextServer} />}
+        <FellaPlayer key={id} id={id} title={movie.title} server={server} onNext={nextServer}
+          movie={movie} resumeAt={resumeAt} />}
+      {kind === "movie" && <SavePosition key={id} movie={movie} />}
     </div>
 
     <section aria-label="Player selection" className="mx-4 sm:mx-6 mt-4 rounded-2xl border border-primary/20 bg-card p-4">

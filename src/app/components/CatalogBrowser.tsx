@@ -43,7 +43,7 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
     </div>
     {loading || error ? <CatalogStatus error={error} retry={retry} /> : <>
       <p className="mb-5 text-sm text-foreground/60">{data?.total_results.toLocaleString()} results</p>
-      {data?.results.length ? <motion.div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6 2xl:grid-cols-6"
+      {data?.results.length ? <motion.div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-5 lg:gap-6"
         initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.06 }}
         variants={{ hidden: {}, show: { transition: { staggerChildren: reduceMotion ? 0 : 0.035 } } }}>
         {data.results.map(movie => <motion.article key={movie.id} className="relative"
@@ -53,7 +53,7 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
           className="group block rounded-xl overflow-hidden bg-card shadow-md transition-transform duration-300 ease-out hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
           <div className="aspect-[2/3] relative bg-black">
             <Image src={movie.poster_path || "/images/no-poster.png"} alt={movie.title} fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" loading="lazy" decoding="async" className="object-cover"
+              sizes="(min-width: 1600px) 280px, (min-width: 1024px) 20vw, (min-width: 640px) 25vw, 50vw" loading="lazy" decoding="async" className="object-cover"
               onError={event => {
                 event.currentTarget.onerror = null;
                 event.currentTarget.srcset = "";

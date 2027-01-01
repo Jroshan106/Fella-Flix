@@ -10,6 +10,7 @@ import { ArrowRight, Star, PlayCircle } from "lucide-react";
 import Image from "next/image";
 import { UpcomingBadge } from "./components/UpcomingBadge";
 import { SaveTitleButton } from "./components/SaveTitleButton";
+import { ContinueWatching } from "./components/ContinueWatching";
 
 const container = (reduceMotion: boolean) => ({
   hidden: { opacity: 0 },
@@ -42,7 +43,7 @@ const MovieGrid = ({ title, items, viewAllLink, reduceMotion }: { title: string,
       whileInView="show"
       viewport={{ once: true, amount: 0.08 }}
       custom={reduceMotion}
-      className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6 2xl:grid-cols-6"
+      className="grid grid-cols-2 gap-4 md:grid-cols-5 lg:gap-6"
     >
       {items.map((movie) => (
         <motion.div key={movie.id} variants={item(reduceMotion)} className="relative" whileHover={reduceMotion ? undefined : { y: -5 }} whileTap={reduceMotion ? undefined : { scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 28 }}>
@@ -52,7 +53,7 @@ const MovieGrid = ({ title, items, viewAllLink, reduceMotion }: { title: string,
                 src={movie.poster_path || "/images/no-poster.png"}
                 alt={movie.title}
                 fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
+                sizes="(min-width: 1600px) 280px, (min-width: 768px) 20vw, 50vw"
                 className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 onError={event => {
                   event.currentTarget.onerror = null;
@@ -168,6 +169,7 @@ export default function Home() {
         </div>
       )}
 
+      <ContinueWatching />
       <MovieGrid title="Featured Movies" items={movies} viewAllLink="/movies" reduceMotion={reduceMotion} />
       <MovieGrid title="Featured Series" items={series} viewAllLink="/series" reduceMotion={reduceMotion} />
       
