@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { Movie } from "./data/movies";
 import { useCatalog } from "./components/useCatalog";
 import { CatalogStatus } from "./components/CatalogStatus";
@@ -21,7 +21,7 @@ const container = (reduceMotion: boolean) => ({
   }
 });
 
-const item = (reduceMotion: boolean) => ({
+const item = (reduceMotion: boolean): Variants => ({
   hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
   show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 28 } }
 });
