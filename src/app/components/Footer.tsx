@@ -4,7 +4,7 @@ import Image from "next/image";
 export function Footer() {
   return (
     <footer className="bg-card/50 border-t border-primary/20 backdrop-blur-sm mt-auto z-10 pb-20 sm:pb-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-8 lg:px-12 2xl:px-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center sm:text-left">
           
           <div className="space-y-4 flex flex-col items-center sm:items-start">

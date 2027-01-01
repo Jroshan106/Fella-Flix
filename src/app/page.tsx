@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { Movie } from "./data/movies";
 import { useCatalog } from "./components/useCatalog";
 import { CatalogStatus } from "./components/CatalogStatus";
@@ -11,22 +11,22 @@ import Image from "next/image";
 import { UpcomingBadge } from "./components/UpcomingBadge";
 import { SaveTitleButton } from "./components/SaveTitleButton";
 
-const container = {
+const container = (reduceMotion: boolean) => ({
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1
+      staggerChildren: reduceMotion ? 0 : 0.045
     }
   }
-};
+});
 
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0 }
-};
+const item = (reduceMotion: boolean) => ({
+  hidden: { opacity: 0, y: reduceMotion ? 0 : 16 },
+  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 28 } }
+});
 
-const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[], viewAllLink?: string }) => (
+const MovieGrid = ({ title, items, viewAllLink, reduceMotion }: { title: string, items: Movie[], viewAllLink?: string; reduceMotion: boolean }) => (
   <div className="mb-12">
     <div className="flex items-center justify-between mb-6 border-l-4 border-primary pl-4">
       <h2 className="text-3xl font-bold text-foreground tracking-tight">{title}</h2>
@@ -37,21 +37,23 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
       )}
     </div>
     <motion.div 
-      variants={container}
+      variants={container(reduceMotion)}
       initial="hidden"
-      animate="show"
-      className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.08 }}
+      custom={reduceMotion}
+      className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6 2xl:grid-cols-6"
     >
       {items.map((movie) => (
-        <motion.div key={movie.id} variants={item} className="relative">
-          <Link href={movie.type === "series" ? `/watch/series/${movie.id}` : `/watch/${movie.id}`} className="group block relative rounded-xl overflow-hidden bg-card shadow-md transition-all duration-500 hover:scale-[1.03] hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(143,186,150,0.4)] hover:ring-2 hover:ring-primary/50">
+        <motion.div key={movie.id} variants={item(reduceMotion)} className="relative" whileHover={reduceMotion ? undefined : { y: -5 }} whileTap={reduceMotion ? undefined : { scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 28 }}>
+          <Link href={movie.type === "series" ? `/watch/series/${movie.id}` : `/watch/${movie.id}`} className="group block relative rounded-xl overflow-hidden bg-card shadow-md transition-transform duration-300 ease-out hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <div className="aspect-[2/3] relative">
               <Image 
                 src={movie.poster_path || "/images/no-poster.png"}
                 alt={movie.title}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
                 onError={event => {
                   event.currentTarget.onerror = null;
                   event.currentTarget.srcset = "";
@@ -85,6 +87,7 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
 );
 
 export default function Home() {
+  const reduceMotion = useReducedMotion() ?? false;
   const { data, error, loading, retry } = useCatalog<{ movies: Movie[]; series: Movie[] }>("/api/catalog?view=home");
   const movies = data?.movies ?? [];
   const series = data?.series ?? [];
@@ -103,7 +106,7 @@ export default function Home() {
   if (loading || error) return <CatalogStatus error={error} retry={retry} />;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+    <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-8 lg:px-12 2xl:px-16">
       {sliderMovies.length > 0 && (
         <div className="relative w-full h-[400px] md:h-[500px] lg:h-[600px] rounded-3xl overflow-hidden mb-12 shadow-2xl border border-primary/20 group">
           {sliderMovies.map((movie, index) => (
@@ -115,7 +118,7 @@ export default function Home() {
               className="absolute inset-0 z-0"
               style={{ pointerEvents: index === currentSlide ? 'auto' : 'none' }}
             >
-              <Image src={movie.backdrop_path} alt={movie.title} fill priority={index === 0} className="object-cover transform scale-105" />
+              <Image src={movie.backdrop_path} alt={movie.title} fill priority={index === 0} loading={index === 0 ? "eager" : "lazy"} decoding="async" className="object-cover transform scale-105" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
               <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
               
@@ -165,8 +168,8 @@ export default function Home() {
         </div>
       )}
 
-      <MovieGrid title="Featured Movies" items={movies} viewAllLink="/movies" />
-      <MovieGrid title="Featured Series" items={series} viewAllLink="/series" />
+      <MovieGrid title="Featured Movies" items={movies} viewAllLink="/movies" reduceMotion={reduceMotion} />
+      <MovieGrid title="Featured Series" items={series} viewAllLink="/series" reduceMotion={reduceMotion} />
       
       <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
         <Link href="/movies" className="w-full sm:w-auto px-8 py-4 bg-primary text-background font-black rounded-full hover:bg-primary/90 hover:scale-105 transition-all shadow-lg shadow-primary/20 text-center">

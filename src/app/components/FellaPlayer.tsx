@@ -86,7 +86,7 @@ function PlayerVideo({ url, title, serverName }: { url: string | null; title: st
     return () => clearTimeout(timer);
   }, [loaded, url]);
   return <>
-      {url ? <iframe src={url} className="absolute inset-0 w-full h-full border-0"
+      {url ? <iframe src={url} loading="lazy" className="absolute inset-0 w-full h-full border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         sandbox={PLAYER_SANDBOX} referrerPolicy="strict-origin-when-cross-origin"
         allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen
         title={`${title} — ${serverName} player`} onLoad={() => { setLoaded(true); setSlow(false); }} /> :
