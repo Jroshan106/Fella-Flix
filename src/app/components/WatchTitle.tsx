@@ -13,18 +13,22 @@ import { UpcomingBadge } from "./UpcomingBadge";
 import { STREAMING_SERVERS, SERVER_STORAGE_KEY, getStreamingServer } from "@/app/data/streaming";
 import { addToHistory } from "@/app/data/saved-titles";
 import { SaveTitleButton } from "./SaveTitleButton";
-import { readPlayback } from "../data/playback";
+import { formatTime, readPlayback, savePlayback } from "../data/playback";
 import { SavePosition } from "./SavePosition";
 
 import { useMounted } from "./useMounted";
 
 export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "series" }) {
   const { id } = useParams<{ id: string }>();
-  const { data, error, loading, retry } = useCatalog<{ movie: Movie }>(`/api/catalog?id=${encodeURIComponent(id)}&kind=${kind}`);
   const mounted = useMounted();
-  const [resumeAt] = useState(() => {
-    if (typeof window === "undefined" || kind !== "movie" ||
-        new URLSearchParams(window.location.search).get("resume") !== "1") return 0;
+  if (!mounted) return <WatchLoading />;
+  return <WatchContent key={`${kind}-${id}`} id={id} kind={kind} />;
+}
+
+function WatchContent({ id, kind }: { id: string; kind: "movie" | "series" }) {
+  const { data, error, loading, retry } = useCatalog<{ movie: Movie }>(`/api/catalog?id=${encodeURIComponent(id)}&kind=${kind}`);
+  const [resumeAt, setResumeAt] = useState(() => {
+    if (kind !== "movie") return 0;
     return readPlayback().find(entry => String(entry.id) === id)?.seconds ?? 0;
   });
   const [activeServer, setActiveServer] = useState(() => {
@@ -41,7 +45,7 @@ export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "serie
   const nextServer = () => changeServer(STREAMING_SERVERS[(STREAMING_SERVERS.findIndex(item => item.id === server.id) + 1) % STREAMING_SERVERS.length].id);
   const movie = data?.movie;
   useEffect(() => { if (movie) addToHistory(movie); }, [movie]);
-  if (!mounted || loading) return <WatchLoading message={kind === "series" ? "Loading series…" : "Loading movie…"} />;
+  if (loading) return <WatchLoading message={kind === "series" ? "Loading series…" : "Loading movie…"} />;
   if (error) return <CatalogStatus error={error} retry={retry} />;
   if (!movie) return <CatalogStatus error="This title could not be loaded." retry={retry} />;
 
@@ -55,10 +59,19 @@ export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "serie
     </header>
 
     <div className="md:px-6">
+      {resumeAt > 0 && <div className="mx-4 mb-3 flex flex-wrap items-center gap-3 text-sm md:mx-0">
+        <span>{server.id === "vidcore" ? "Resuming at" : "Saved position"} {formatTime(resumeAt)}</span>
+        <button type="button" className="min-h-11 rounded-lg border border-primary/30 px-4 font-semibold hover:bg-primary/10"
+          onClick={() => {
+            window.dispatchEvent(new Event("fellaflix:save-position"));
+            savePlayback(movie, 0);
+            setResumeAt(0);
+          }}>Start over</button>
+      </div>}
       {kind === "series" ? <SeriesPlayer key={id} movie={movie} server={server} onNext={nextServer} /> :
-        <FellaPlayer key={id} id={id} title={movie.title} server={server} onNext={nextServer}
+        <FellaPlayer key={`${id}-${resumeAt}`} id={id} title={movie.title} server={server} onNext={nextServer}
           movie={movie} resumeAt={resumeAt} />}
-      {kind === "movie" && <SavePosition key={id} movie={movie} />}
+      {kind === "movie" && <SavePosition key={`${id}-${resumeAt}`} movie={movie} />}
     </div>
 
     <section aria-label="Player selection" className="mx-4 md:mx-6 mt-4 rounded-2xl border border-primary/20 bg-card p-4">

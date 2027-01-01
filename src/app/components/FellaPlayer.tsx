@@ -101,25 +101,29 @@ function PlayerVideo({ url, title, serverName, movie }: {
       if (event.source !== frame.current?.contentWindow || event.origin !== origin) return;
       const message = event.data;
       const payload = message?.data ?? message;
-      const action = String(payload?.event ?? message?.event ?? message?.type ?? message).toLowerCase().split(":").pop();
+      const action = String(payload?.event ?? payload?.type ?? message?.event ?? message?.type ?? message).toLowerCase().split(":").pop();
       if (action === "ended") {
         pending = undefined;
         savePlayback(movie, 0);
         return;
       }
       if (!action || !["play", "pause", "timeupdate", "progress", "seeked"].includes(action)) return;
-      const seconds = payload?.currentTime ?? payload?.time;
-      const duration = payload?.duration;
+      const seconds = payload?.currentTime ?? payload?.time ?? message?.currentTime ?? message?.time;
+      const duration = payload?.duration ?? message?.duration;
+      if (action === "pause" && !Number.isFinite(seconds)) flush();
       if (!Number.isFinite(seconds) || seconds < 0 || seconds > 86400) return;
+      if (action === "play" && seconds < 1) return;
       pending = { seconds: Math.floor(seconds), duration: Number.isFinite(duration) && duration > 0 ? duration : undefined };
       if (action === "pause" || action === "seeked" || Date.now() - lastWrite >= 5000) flush();
     };
     window.addEventListener("message", onMessage);
     window.addEventListener("pagehide", flush);
+    document.addEventListener("visibilitychange", flush);
     window.addEventListener("fellaflix:save-position", flush);
     return () => {
       window.removeEventListener("message", onMessage);
       window.removeEventListener("pagehide", flush);
+      document.removeEventListener("visibilitychange", flush);
       window.removeEventListener("fellaflix:save-position", flush);
       flush();
     };

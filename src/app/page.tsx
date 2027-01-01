@@ -115,13 +115,11 @@ export default function Home() {
   const { data, error, loading, retry } = useCatalog<{ movies: Movie[]; series: Movie[] }>("/api/catalog?view=home");
   const movies = data?.movies ?? [];
   const series = data?.series ?? [];
-  if (error) return <CatalogStatus error={error} retry={retry} />;
-
   return (
     <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-8 lg:px-12 2xl:px-16">
-      {loading ? <HomeSkeleton /> : <>
-        <FeaturedBanner movies={movies} reduceMotion={reduceMotion} />
-        <ContinueWatching />
+      {!loading && !error && <FeaturedBanner movies={movies} reduceMotion={reduceMotion} />}
+      <ContinueWatching />
+      {loading ? <HomeSkeleton /> : error ? <CatalogStatus error={error} retry={retry} /> : <>
         <MovieGrid title="Featured Movies" items={movies} viewAllLink="/movies" />
         <MovieGrid title="Featured Series" items={series} viewAllLink="/series" />
       </>}

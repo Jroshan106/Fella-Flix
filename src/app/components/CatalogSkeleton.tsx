@@ -1,6 +1,7 @@
-export const featuredGrid = "grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 lg:gap-6";
-export const catalogGrid = "grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 lg:gap-6";
-export const savedGrid = "grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6 2xl:grid-cols-6";
+const mobileGrid = "grid grid-cols-2 gap-3 sm:gap-4";
+export const featuredGrid = `${mobileGrid} md:grid-cols-3 lg:grid-cols-5 lg:gap-6`;
+export const catalogGrid = `${mobileGrid} md:grid-cols-4 lg:grid-cols-5 lg:gap-6`;
+export const savedGrid = `${mobileGrid} md:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6 2xl:grid-cols-6`;
 
 export function SavedTitlesSkeleton() {
   return <div role="status" className={savedGrid + " motion-safe:animate-pulse"}>
@@ -8,8 +9,13 @@ export function SavedTitlesSkeleton() {
     {Array.from({ length: 6 }, (_, index) => (
       <div key={index} className="overflow-hidden rounded-xl bg-card" aria-hidden="true">
         <div className="aspect-[2/3] bg-primary/10" />
-        <div className="m-3 h-6 w-2/3 rounded bg-primary/15" />
-        <div className="mx-3 mb-3 h-11 w-20 rounded-md bg-primary/10" />
+        <div className="p-2 sm:p-3">
+          <div className="flex h-11 items-center justify-between gap-3">
+            <div className="h-4 w-2/3 rounded bg-primary/15" />
+            <div className="size-11 shrink-0 rounded-lg bg-primary/10" />
+          </div>
+          <div className="mt-2 h-4 w-1/3 rounded bg-primary/15" />
+        </div>
       </div>
     ))}
   </div>;
@@ -20,7 +26,7 @@ function PosterSkeletons({ featured = false }: { featured?: boolean }) {
     {Array.from({ length: featured ? 10 : 20 }, (_, index) => (
       <div key={index} className="overflow-hidden rounded-xl bg-card">
         <div className="aspect-[2/3] bg-primary/10" />
-        <div className={featured ? "p-4" : "p-3"}>
+        <div className={featured ? "p-2 sm:p-4" : "p-2 sm:p-3"}>
           <div className="flex h-11 items-center justify-between gap-3">
             <div className="h-4 w-2/3 rounded bg-primary/15" />
             <div className="size-11 shrink-0 rounded-lg bg-primary/10" />

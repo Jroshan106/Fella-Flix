@@ -1,6 +1,7 @@
 import type { Movie } from "./movies";
 
 const key = "fellaflix_playback_v1";
+export const PLAYBACK_CHANGED = "fellaflix:playback-changed";
 export type Playback = Pick<Movie, "id" | "title" | "poster_path"> & {
   seconds: number;
   duration?: number;
@@ -12,7 +13,7 @@ export function readPlayback(): Playback[] {
     if (!Array.isArray(entries)) return [];
     return entries.filter(entry => entry && /^[1-9]\d{0,9}$/.test(String(entry.id)) &&
       typeof entry.title === "string" && typeof entry.poster_path === "string" &&
-      Number.isFinite(entry.seconds) && entry.seconds > 0);
+      Number.isFinite(entry.seconds) && entry.seconds > 0 && entry.seconds <= 86400);
   } catch {
     return [];
   }
@@ -25,6 +26,7 @@ export function savePlayback(movie: Pick<Movie, "id" | "title" | "poster_path">,
   }
   try {
     localStorage.setItem(key, JSON.stringify(entries.slice(0, 50)));
+    window.dispatchEvent(new Event(PLAYBACK_CHANGED));
     return true;
   } catch {
     return false;
