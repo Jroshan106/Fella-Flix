@@ -16,10 +16,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="antialiased min-h-screen flex flex-col">
+      <body className="antialiased min-h-dvh flex flex-col">
         <Providers>
           <Navbar />
-          <main className="flex-grow flex flex-col pt-[130px] sm:pt-20 pb-24 sm:pb-0">
+          <main className="flex min-w-0 flex-1 flex-col pt-20 md:pt-20">
             {children}
           </main>
           <Footer />

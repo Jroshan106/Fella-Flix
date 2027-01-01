@@ -68,16 +68,16 @@ export default function FellaPlayer({ id, title, server, onNext, season, episode
   const reload = () => setAttempt(value => value + 1);
 
   return <div ref={container} role={expanded ? "dialog" : "region"} aria-modal={expanded || undefined} aria-label={`${title} video player`}
-    className={expanded ? "fixed inset-0 z-[100] flex flex-col bg-black text-white w-full h-dvh" : "w-full overflow-hidden bg-black text-white sm:rounded-2xl sm:border sm:border-primary/20 shadow-xl"}>
-    <div className={`relative w-full ${expanded ? "flex-1 min-h-0" : "aspect-video min-h-[240px] sm:min-h-0"}`}>
+    className={expanded ? "fixed inset-0 z-[100] flex flex-col bg-black text-white w-full h-dvh overflow-y-auto overscroll-contain" : "w-full overflow-hidden bg-black text-white sm:rounded-2xl sm:border sm:border-primary/20 shadow-xl"}>
+    <div className={`relative w-full ${expanded ? "flex-1 min-h-0" : "aspect-video"}`}>
       <PlayerVideo key={`${url}-${attempt}`} url={url} title={title} serverName={server.name} movie={movie} />
     </div>
-    <div className="flex shrink-0 items-center gap-1 px-2 py-1.5 bg-zinc-950 border-t border-white/10 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
-      <div className="min-w-0 flex-1 px-2"><p className="text-[10px] uppercase tracking-wider text-white/45">FellaFLIX Player</p><p className="truncate text-xs font-semibold text-[#8fba96]">{server.name}</p></div>
-      <button onClick={reload} aria-label="Reload player" title="Reload player" className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10"><RefreshCw size={18} /></button>
-      <button onClick={onNext} className="min-h-11 flex items-center gap-1.5 px-3 rounded-lg text-xs font-semibold hover:bg-white/10"><SkipForward size={18} />Next server</button>
+    <div className="flex shrink-0 items-center gap-1 px-2 py-1.5 pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] bg-zinc-950 border-t border-white/10 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
+      <div className="min-w-0 flex-1 px-1 md:px-2"><p className="hidden text-[10px] uppercase tracking-wider text-white/45 min-[360px]:block">FellaFLIX Player</p><p className="truncate text-xs font-semibold text-[#8fba96]">{server.name}</p></div>
+      <button onClick={reload} aria-label="Reload player" title="Reload player" className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary"><RefreshCw size={18} /></button>
+      <button onClick={onNext} className="min-h-11 min-w-11 flex items-center justify-center gap-1.5 px-2 sm:px-3 rounded-lg text-xs font-semibold hover:bg-white/10"><SkipForward size={18} /><span className="sr-only min-[360px]:not-sr-only">Next server</span></button>
       <button ref={expandButton} onClick={toggleExpanded} aria-label={expanded ? "Close expanded player" : "Expand player"} title={expanded ? "Close expanded player" : "Expand player"}
-        className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10">{expanded ? <Minimize size={19} /> : <Maximize size={19} />}</button>
+        className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary">{expanded ? <Minimize size={19} /> : <Maximize size={19} />}</button>
     </div>
   </div>;
 }
@@ -132,14 +132,14 @@ function PlayerVideo({ url, title, serverName, movie }: {
     return () => clearTimeout(timer);
   }, [loaded, url]);
   return <>
-      {url ? <iframe ref={frame} src={url} loading="lazy" className="absolute inset-0 w-full h-full border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      {url ? <iframe ref={frame} src={url} loading="eager" className="absolute inset-0 w-full h-full border-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         sandbox={PLAYER_SANDBOX} referrerPolicy="strict-origin-when-cross-origin"
         allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowFullScreen
         title={`${title} — ${serverName} player`} onLoad={() => { setLoaded(true); setSlow(false); }} /> :
-        <p role="alert" className="p-6 text-center">This title or episode is invalid. Return to browsing and select a title.</p>}
-      {url && !loaded && <div className="absolute top-3 left-1/2 -translate-x-1/2 w-max max-w-[90%] rounded-lg bg-zinc-900/95 px-4 py-3 text-center text-sm pointer-events-none" role="status">
-        <LoaderCircle className="inline mr-2 h-4 w-4 animate-spin text-[#8fba96]" />
-        {slow ? "Taking a while? Try Next server below." : `Opening ${serverName}…`}
+        <p role="alert" className="p-3 text-center text-sm md:p-6">This title or episode is invalid. Return to browsing and select a title.</p>}
+      {url && !loaded && <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center text-sm" role="status">
+        <LoaderCircle aria-hidden="true" className="size-8 motion-safe:animate-spin text-[#8fba96]" />
+        {slow ? "Still connecting. Try Reload or Next server below." : `Opening ${serverName}…`}
       </div>}
   </>;
 }

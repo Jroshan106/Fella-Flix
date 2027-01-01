@@ -11,7 +11,7 @@ export function SavePosition({ movie }: { movie: Movie }) {
     return saved ? formatTime(saved.seconds) : "";
   });
 
-  return <form className="mx-4 mt-4 flex flex-wrap items-center gap-3 sm:mx-0" onSubmit={event => {
+  return <form className="mx-4 mt-4 flex flex-col gap-3 md:mx-0 md:flex-row md:flex-wrap md:items-center" onSubmit={event => {
     event.preventDefault();
     const parts = value.trim().split(":").map(Number);
     const seconds = parts.reduce((total, part) => total * 60 + part, 0);
@@ -26,8 +26,8 @@ export function SavePosition({ movie }: { movie: Movie }) {
     <label htmlFor="position" className="text-sm font-semibold">Save where you left off</label>
     <input id="position" value={value} onChange={event => { setValue(event.target.value); setStatus(""); }}
       placeholder="mm:ss or h:mm:ss" maxLength={8} required
-      className="w-40 rounded-lg border border-primary/30 bg-card px-3 py-2 text-sm focus-visible:ring-2 focus-visible:ring-primary" />
-    <button type="submit" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-background">Save time</button>
+      className="min-h-11 w-full rounded-lg border border-primary/30 bg-card px-3 py-2 text-base md:w-40 md:text-sm focus-visible:ring-2 focus-visible:ring-primary" />
+    <button type="submit" className="min-h-11 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-background">Save time</button>
     <span role="status" className="text-sm">{status}</span>
   </form>;
 }

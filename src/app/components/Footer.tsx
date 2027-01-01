@@ -3,12 +3,12 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="bg-card/50 border-t border-primary/20 backdrop-blur-sm mt-auto z-10 pb-20 sm:pb-0">
-      <div className="mx-auto w-full max-w-[1600px] px-4 py-12 sm:px-8 lg:px-12 2xl:px-16">
+    <footer className="bg-card/50 border-t border-primary/20 backdrop-blur-sm mt-auto z-10 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 md:py-12 sm:px-8 lg:px-12 2xl:px-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center sm:text-left">
           
           <div className="space-y-4 flex flex-col items-center sm:items-start">
-            <Link href="/" className="flex items-center space-x-2">
+            <Link href="/" className="flex min-h-11 items-center space-x-2">
               <span className="text-3xl font-black text-primary tracking-tighter uppercase">Fella<span className="text-foreground">Flix</span></span>
             </Link>
             <p className="text-sm text-foreground/70 max-w-xs mb-4">
@@ -32,8 +32,8 @@ export function Footer() {
             <style>{`
               .social-card {
                 display: flex;
-                height: 50px;
-                width: 200px;
+                min-height: 3.125rem;
+                width: min(100%, 13rem);
                 gap: 10px;
               }
 
@@ -58,7 +58,8 @@ export function Footer() {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                width: 25%;
+                flex: 1;
+                min-width: 2.75rem;
                 color: whitesmoke;
                 font-size: 24px;
                 text-decoration: none;
@@ -109,34 +110,34 @@ export function Footer() {
             `}</style>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 md:col-span-2">
+          <div className="grid grid-cols-1 gap-6 md:col-span-2 md:grid-cols-2 md:gap-8">
             <div>
               <h3 className="text-sm font-bold text-foreground tracking-wider uppercase mb-4">Navigation</h3>
-              <ul className="space-y-2">
-                <li><Link href="/" className="text-sm text-foreground/70 hover:text-primary transition-colors">Home</Link></li>
-                <li><Link href="/movies" className="text-sm text-foreground/70 hover:text-primary transition-colors">Movies</Link></li>
-                <li><Link href="/series" className="text-sm text-foreground/70 hover:text-primary transition-colors">Series</Link></li>
-                <li><Link href="/history" className="text-sm text-foreground/70 hover:text-primary transition-colors">History</Link></li>
-                <li><Link href="/watch-later" className="text-sm text-foreground/70 hover:text-primary transition-colors">Watch Later</Link></li>
+              <ul className="space-y-1">
+                <li><Link href="/" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">Home</Link></li>
+                <li><Link href="/movies" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">Movies</Link></li>
+                <li><Link href="/series" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">Series</Link></li>
+                <li><Link href="/history" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">History</Link></li>
+                <li><Link href="/watch-later" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">Watch Later</Link></li>
               </ul>
             </div>
             <div>
               <h3 className="text-sm font-bold text-foreground tracking-wider uppercase mb-4">Legal</h3>
-              <ul className="space-y-2">
-                <li><Link href="/terms" className="text-sm text-foreground/70 hover:text-primary transition-colors">Terms of Service</Link></li>
-                <li><Link href="/privacy" className="text-sm text-foreground/70 hover:text-primary transition-colors">Privacy Policy</Link></li>
-                <li><Link href="/dmca" className="text-sm text-foreground/70 hover:text-primary transition-colors">DMCA</Link></li>
+              <ul className="space-y-1">
+                <li><Link href="/terms" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">Terms of Service</Link></li>
+                <li><Link href="/privacy" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">Privacy Policy</Link></li>
+                <li><Link href="/dmca" className="inline-flex min-h-11 min-w-11 items-center justify-center text-sm text-foreground/70 hover:text-primary transition-colors">DMCA</Link></li>
               </ul>
             </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-primary/10 flex flex-col justify-center items-center gap-4">
+        <div className="mt-6 pt-6 md:mt-12 md:pt-8 border-t border-primary/10 flex flex-col justify-center items-center gap-4">
           <p className="text-xs text-foreground/50 text-center max-w-2xl">
             Disclaimer: FellaFLIX does not store any files on our server, we only link to the media which is hosted on 3rd party services.
           </p>
           <section aria-label="Data credits" className="flex flex-col items-center gap-3 text-center text-xs text-foreground/60">
-            <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><Image src="/images/tmdb.svg" alt="TMDB" width={100} height={40} className="h-auto" /></a>
+            <a className="inline-flex min-h-11 items-center" href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><Image src="/images/tmdb.svg" alt="TMDB" width={100} height={40} className="h-auto" /></a>
             <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
           </section>
           <p className="text-sm font-semibold text-foreground/60 text-center">

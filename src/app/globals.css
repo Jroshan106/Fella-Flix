@@ -35,6 +35,8 @@ body {
 :root[data-theme="dark"] .no-results-dark { display: block; }
 
 .eyes-loader {
+  height: 48px;
+  align-items: center;
   position: relative;
   display: flex;
   width: 108px;
@@ -49,9 +51,14 @@ body {
   height: 48px;
   border-radius: 50%;
   background-color: #fff;
+  box-shadow: 0 0 0 1px var(--primary);
   background-image: radial-gradient(circle 14px, #0d161b 100%, transparent 0);
   background-repeat: no-repeat;
   animation: eyesMove 10s infinite, eyesBlink 10s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyes-loader::before, .eyes-loader::after { animation: none; }
 }
 
 @keyframes eyesMove {
@@ -66,10 +73,9 @@ body {
   11%, 21%, 41%, 61%, 71%, 91%, 99% { height: 18px; }
 }
 
-@media (max-width: 639px) {
-  main:has([data-watch-page]), main:has([data-legal-page]) {
-    padding-top: 80px;
-  }
+@media (width < 48rem) {
+  body:has([data-mobile-search]) main { padding-top: 8.5rem; }
+  html { scroll-padding-block: 8.5rem 6rem; }
 }
 
 body * {

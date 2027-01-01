@@ -28,7 +28,7 @@ export default function RequestMovie() {
       <motion.div 
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="max-w-md w-full bg-card p-8 rounded-2xl shadow-xl border border-primary/20"
+        className="max-w-md w-full bg-card p-4 md:p-8 rounded-2xl shadow-xl border border-primary/20"
       >
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-background rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
@@ -51,7 +51,7 @@ export default function RequestMovie() {
             <p className="text-foreground/70 text-sm mb-6">Our admins have been notified and will look into adding it soon.</p>
             <button 
               onClick={() => setSubmitted(false)}
-              className="text-primary hover:underline text-sm font-semibold"
+              className="min-h-11 text-primary hover:underline text-sm font-semibold"
             >
               Submit another request
             </button>
@@ -66,7 +66,7 @@ export default function RequestMovie() {
                 type="text"
                 id="movieName"
                 name="title"
-                className="block w-full px-4 py-3 border border-primary/30 rounded-xl bg-background text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                className="block min-h-11 w-full px-4 py-3 text-base md:text-sm border border-primary/30 rounded-xl bg-background text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                 placeholder="e.g. Inception (2010)"
                 required
               />
@@ -80,7 +80,7 @@ export default function RequestMovie() {
                 id="details"
                 name="details"
                 rows={3}
-                className="block w-full px-4 py-3 border border-primary/30 rounded-xl bg-background text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                className="block min-h-11 w-full px-4 py-3 text-base md:text-sm border border-primary/30 rounded-xl bg-background text-foreground placeholder-foreground/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
                 placeholder="Any specific version or language?"
               />
             </div>

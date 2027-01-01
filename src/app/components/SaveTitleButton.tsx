@@ -28,7 +28,7 @@ export function SaveTitleButton({ movie }: { movie: Movie }) {
     title={saved ? "Remove from Watch Later" : "Save to Watch Later"}
     whileHover={reduceMotion ? undefined : { scale: 1.08, y: -2 }} whileTap={reduceMotion ? undefined : { scale: 0.92 }}
     transition={{ type: "spring", stiffness: 420, damping: 24 }}
-    className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-background/90 text-foreground shadow hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
+    className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-primary/30 bg-background/90 text-foreground shadow hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
     <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
   </motion.button>;
 }

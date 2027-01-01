@@ -47,10 +47,16 @@ export function GenreDropdown({ allGenres, selectedGenres, onChange }: {
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: reducedMotion ? 0 : -6, scale: reducedMotion ? 1 : 0.98 }}
         transition={{ duration: reducedMotion ? 0 : 0.18, ease: "easeOut" }}
-        className="absolute top-full left-0 mt-2 w-full origin-top bg-card border border-primary/20 rounded-xl shadow-xl z-30 max-h-64 overflow-y-auto p-1">
-        {allGenres.map(genre => <label key={genre} className="flex min-h-11 items-center gap-3 px-3 rounded-lg hover:bg-primary/10 focus-within:bg-primary/10 cursor-pointer">
-          <input type="checkbox" checked={selectedGenres.includes(genre)} onChange={() => toggle(genre)} className="h-4 w-4 shrink-0 accent-primary" />
-          <span className="text-sm select-none">{genre}</span>
+        className="absolute top-full left-0 mt-2 w-full origin-top bg-card border border-primary/20 rounded-xl shadow-xl z-30 max-h-[min(16rem,40dvh)] overflow-y-auto overscroll-contain p-1">
+        {allGenres.map(genre => <label key={genre} className="flex min-h-11 items-center gap-1 px-1 rounded-lg hover:bg-primary/10 focus-within:bg-primary/10 cursor-pointer">
+          <span className="relative grid size-11 shrink-0 place-items-center">
+            <input type="checkbox" checked={selectedGenres.includes(genre)} onChange={() => toggle(genre)}
+              className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
+            <span aria-hidden="true" className="grid size-5 place-items-center rounded border border-primary peer-checked:bg-primary peer-checked:text-background peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
+              {selectedGenres.includes(genre) && "✓"}
+            </span>
+          </span>
+          <span className="text-sm select-none wrap-anywhere">{genre}</span>
         </label>)}
       </motion.div>}
     </AnimatePresence>
