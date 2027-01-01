@@ -51,7 +51,7 @@ export function normalizeMovie(movie: TMDBMovie, genres: Genre[] = [], kind: Mov
   const genreDetails = movie.genres ?? genres.filter(genre => ids.includes(genre.id));
   return {
     id: movie.id, title: movie.title || movie.name || "Untitled",
-    poster_path: movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : "/images/no-results.png",
+    poster_path: movie.poster_path ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` : "/images/no-poster.png",
     backdrop_path: movie.backdrop_path ? `https://image.tmdb.org/t/p/original${movie.backdrop_path}` : "",
     overview: movie.overview || "No overview available.",
     release_date: movie.release_date || movie.first_air_date || "",

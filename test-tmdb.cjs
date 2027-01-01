@@ -55,7 +55,7 @@ function mock() {
   let result = await api.getCatalog(new URLSearchParams({ page: '2', genres: '16,28' }));
   assert.equal(result.total_pages, 500);
   assert.equal(result.page, 2);
-  assert.equal(result.results[0].poster_path, '/images/no-results.png');
+  assert.equal(result.results[0].poster_path, '/images/no-poster.png');
   assert.equal(result.results[0].backdrop_path, '');
   assert.equal(result.results[0].vote_average, 0);
   assert.equal(result.results[0].type, 'movie');

@@ -1,30 +1,44 @@
 "use client";
 
 import { Bookmark } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Movie } from "@/app/data/movies";
 import { readSavedTitles, SAVED_TITLES_EVENT, saveToWatchLater, WATCH_LATER_KEY } from "@/app/data/saved-titles";
 
+const listeners = new Set<() => void>();
+let savedKeys: Set<string> | undefined;
+
+function refresh() {
+  savedKeys = undefined;
+  listeners.forEach(notify => notify());
+}
+
+function subscribe(notify: () => void) {
+  if (!listeners.size) {
+    window.addEventListener(SAVED_TITLES_EVENT, refresh);
+    window.addEventListener("storage", refresh);
+  }
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+    if (!listeners.size) {
+      window.removeEventListener(SAVED_TITLES_EVENT, refresh);
+      window.removeEventListener("storage", refresh);
+      savedKeys = undefined;
+    }
+  };
+}
+
 export function SaveTitleButton({ movie }: { movie: Movie }) {
   const reduceMotion = useReducedMotion() ?? false;
-  const [saved, setSaved] = useState(false);
-  useEffect(() => {
-    const update = () => setSaved(readSavedTitles(WATCH_LATER_KEY).some(item => String(item.id) === String(movie.id)));
-    update();
-    window.addEventListener(SAVED_TITLES_EVENT, update);
-    window.addEventListener("storage", update);
-    return () => {
-      window.removeEventListener(SAVED_TITLES_EVENT, update);
-      window.removeEventListener("storage", update);
-    };
-  }, [movie.id]);
+  const saved = useSyncExternalStore(subscribe, () => {
+    savedKeys ??= new Set(readSavedTitles(WATCH_LATER_KEY).map(item => `${item.type}:${item.id}`));
+    return savedKeys.has(`${movie.type}:${movie.id}`);
+  }, () => false);
 
   return <motion.button type="button" aria-pressed={saved} aria-label={saved ? `Remove ${movie.title} from Watch Later` : `Save ${movie.title} to Watch Later`}
-    onClick={() => {
-      saveToWatchLater(movie);
-      setSaved(readSavedTitles(WATCH_LATER_KEY).some(item => String(item.id) === String(movie.id)));
-    }}
+    onClick={() => saveToWatchLater(movie)}
     title={saved ? "Remove from Watch Later" : "Save to Watch Later"}
     whileHover={reduceMotion ? undefined : { scale: 1.08, y: -2 }} whileTap={reduceMotion ? undefined : { scale: 0.92 }}
     transition={{ type: "spring", stiffness: 420, damping: 24 }}

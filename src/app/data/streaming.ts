@@ -2,7 +2,7 @@
 export const STREAMING_SERVERS = [
   { id: "yapgrid", name: "YapGrid", url: (id: string) => `https://yapgrid.com/embed/movie/${id}?autoplay=0&lang=en` },
   { id: "binge", name: "Binge", url: (id: string) => `https://bingeapi.st/embed/movie/${id}?autoPlay=0` },
-  { id: "vidfast", name: "Vidfast", url: (id: string) => `https://vidfast.vc/movie/{id}?autoPlay=true` },
+  { id: "vidfast", name: "Vidfast", url: (id: string) => `https://vidfast.vc/movie/${id}?autoPlay=true` },
   { id: "vidcore", name: "VidCore(ads)", url: (id: string) => `https://vidcore.org/embed/movie/${id}?theme=8fba96&autoplay=false` },
   { id: "embedmaster", name: "EmbedMaster", url: (id: string) => `https://embedmaster.link/movie/${id}` },
 ] as const;

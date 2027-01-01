@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { Movie } from "@/app/data/movies";
 import { useCatalog } from "./useCatalog";
@@ -16,12 +16,12 @@ import { SaveTitleButton } from "./SaveTitleButton";
 import { readPlayback } from "../data/playback";
 import { SavePosition } from "./SavePosition";
 
-const subscribe = () => () => {};
+import { useMounted } from "./useMounted";
 
 export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "series" }) {
   const { id } = useParams<{ id: string }>();
   const { data, error, loading, retry } = useCatalog<{ movie: Movie }>(`/api/catalog?id=${encodeURIComponent(id)}&kind=${kind}`);
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const mounted = useMounted();
   const [resumeAt] = useState(() => {
     if (typeof window === "undefined" || kind !== "movie" ||
         new URLSearchParams(window.location.search).get("resume") !== "1") return 0;

@@ -5,6 +5,10 @@ export const WATCH_LATER_KEY = "fellaflix_watch_later_v1";
 export const HISTORY_KEY = "fellaflix_history_v1";
 export const SAVED_TITLES_EVENT = "fellaflix:saved-titles-change";
 
+export function sameTitle(a: Movie, b: Movie) {
+  return a.type === b.type && String(a.id) === String(b.id);
+}
+
 export function readSavedTitles(key: string): SavedTitle[] {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
@@ -22,16 +26,14 @@ export function writeSavedTitles(key: string, items: SavedTitle[]) {
 
 export function saveToWatchLater(movie: Movie) {
   const items = readSavedTitles(WATCH_LATER_KEY);
-  const id = String(movie.id);
-  if (items.some(item => String(item.id) === id)) {
-    writeSavedTitles(WATCH_LATER_KEY, items.filter(item => String(item.id) !== id));
+  if (items.some(item => sameTitle(item, movie))) {
+    writeSavedTitles(WATCH_LATER_KEY, items.filter(item => !sameTitle(item, movie)));
   } else {
     writeSavedTitles(WATCH_LATER_KEY, [{ ...movie, savedAt: Date.now() }, ...items]);
   }
 }
 
 export function addToHistory(movie: Movie) {
-  const id = String(movie.id);
-  const items = readSavedTitles(HISTORY_KEY).filter(item => String(item.id) !== id);
+  const items = readSavedTitles(HISTORY_KEY).filter(item => !sameTitle(item, movie));
   writeSavedTitles(HISTORY_KEY, [{ ...movie, savedAt: Date.now() }, ...items].slice(0, 100));
 }

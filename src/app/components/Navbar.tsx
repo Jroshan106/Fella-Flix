@@ -3,20 +3,27 @@
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { Search, Home, Film, Tv, History, Bookmark } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useMounted } from "./useMounted";
 import { motion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 
+const links = [
+  { href: "/", label: "Home", icon: Home },
+  { href: "/movies", label: "Movies", icon: Film },
+  { href: "/series", label: "Series", icon: Tv },
+  { href: "/history", label: "History", icon: History },
+  { href: "/watch-later", label: "Watch Later", icon: Bookmark },
+];
+
 export function Navbar() {
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const mounted = useMounted();
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
   const pathname = usePathname();
   const showSearch = pathname === "/" || pathname === "/history" || pathname === "/watch-later";
-
-  useEffect(() => setMounted(true), []);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,7 +46,7 @@ export function Navbar() {
             <Link href="/" className="flex items-center space-x-2 group">
               {mounted ? (
                 <img 
-                  src={theme === 'dark' ? '/images/dark_logo.png' : '/images/light_logo.png'} 
+                  src={resolvedTheme === 'dark' ? '/images/dark_logo.png' : '/images/light_logo.png'} 
                   alt="FellaFLIX" 
                   className="h-12 w-auto max-w-40 object-contain lg:max-w-none transform group-hover:scale-105 transition-transform"
                 />
@@ -55,7 +62,7 @@ export function Navbar() {
                     <Search className="h-4 w-4 text-foreground/40" />
                   </div>
                   <input
-                    type="text"
+                    type="search" aria-label="Search movies and series"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search movies and series..."
@@ -64,11 +71,12 @@ export function Navbar() {
                 </div>
               </form>}
               <div className="flex shrink-0 items-center justify-end gap-2 lg:gap-5">
-              <Link href="/" className={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium transition-colors ${pathname === '/' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Home</Link>
-              <Link href="/movies" className={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium transition-colors ${pathname === '/movies' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Movies</Link>
-              <Link href="/series" className={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium transition-colors ${pathname === '/series' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Series</Link>
-              <Link href="/history" className={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium transition-colors ${pathname === '/history' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>History</Link>
-              <Link href="/watch-later" className={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium whitespace-nowrap transition-colors ${pathname === '/watch-later' ? 'text-primary font-bold' : 'text-foreground hover:text-primary'}`}>Watch Later</Link>
+                {links.map(({ href, label }) => (
+                  <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap text-sm font-medium hover:text-primary aria-[current=page]:font-bold aria-[current=page]:text-primary">
+                    {label}
+                  </Link>
+                ))}
               </div>
               <ThemeToggle />
             </div>
@@ -82,7 +90,7 @@ export function Navbar() {
           <Link href="/" className="flex min-h-11 min-w-0 items-center">
             {mounted ? (
               <img 
-                src={theme === 'dark' ? '/images/dark_logo.png' : '/images/light_logo.png'} 
+                src={resolvedTheme === 'dark' ? '/images/dark_logo.png' : '/images/light_logo.png'} 
                 alt="FellaFLIX" 
                 className="h-10 w-auto max-w-full object-contain"
               />
@@ -97,7 +105,7 @@ export function Navbar() {
               <Search className="h-4 w-4 text-foreground/40" />
             </div>
             <input
-              type="text"
+              type="search" aria-label="Search movies and series"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search movies and series..."
@@ -113,29 +121,13 @@ export function Navbar() {
         className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50"
       >
         <div className="bg-card/90 backdrop-blur-xl border border-primary/30 rounded-2xl p-1 grid grid-cols-5 gap-1 items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] shadow-primary/20">
-          <Link href="/" className={`flex flex-col items-center justify-center min-w-0 h-12 rounded-xl transition-all ${pathname === '/' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
-            <Home className={`w-5 h-5 mb-1 ${pathname === '/' ? 'fill-primary/20' : ''}`} />
-            <span className="text-[11px] font-medium">Home</span>
-          </Link>
-          
-          <Link href="/movies" className={`flex flex-col items-center justify-center min-w-0 h-12 rounded-xl transition-all ${pathname === '/movies' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
-            <Film className={`w-5 h-5 mb-1 ${pathname === '/movies' ? 'fill-primary/20' : ''}`} />
-            <span className="text-[11px] font-medium">Movies</span>
-          </Link>
-
-          <Link href="/series" className={`flex flex-col items-center justify-center min-w-0 h-12 rounded-xl transition-all ${pathname === '/series' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
-            <Tv className="w-5 h-5 mb-1" />
-            <span className="text-[11px] font-medium">Series</span>
-          </Link>
-
-          <Link href="/history" className={`flex flex-col items-center justify-center min-w-0 flex-1 h-12 rounded-xl transition-all ${pathname === '/history' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
-            <History className="w-5 h-5 mb-1" />
-            <span className="text-[11px] font-medium">History</span>
-          </Link>
-          <Link href="/watch-later" className={`flex flex-col items-center justify-center min-w-0 flex-1 h-12 rounded-xl transition-all ${pathname === '/watch-later' ? 'bg-primary/20 text-primary' : 'text-foreground/60 hover:text-primary hover:bg-primary/5'}`}>
-            <Bookmark className="w-5 h-5 mb-1" />
-            <span className="text-[11px] font-medium">Later</span>
-          </Link>
+          {links.map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} aria-label={label}
+              className="flex h-12 min-w-0 flex-col items-center justify-center rounded-xl text-foreground/60 hover:bg-primary/5 hover:text-primary aria-[current=page]:bg-primary/20 aria-[current=page]:text-primary">
+              <Icon className="mb-1 size-5" aria-hidden="true" />
+              <span className="text-[11px] font-medium">{href === "/watch-later" ? "Later" : label}</span>
+            </Link>
+          ))}
         </div>
       </motion.nav>
     </>
