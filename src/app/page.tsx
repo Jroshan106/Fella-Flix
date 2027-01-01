@@ -11,7 +11,6 @@ import { ArrowRight, Star, PlayCircle } from "lucide-react";
 import Image from "next/image";
 import { UpcomingBadge } from "./components/UpcomingBadge";
 import { TitleGrid } from "./components/TitleGrid";
-import { ContinueWatching } from "./components/ContinueWatching";
 import { WatchLink } from "./components/WatchLink";
 
 const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[], viewAllLink?: string }) => (
@@ -118,7 +117,6 @@ export default function Home() {
   return (
     <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-8 lg:px-12 2xl:px-16">
       {!loading && !error && <FeaturedBanner movies={movies} reduceMotion={reduceMotion} />}
-      <ContinueWatching />
       {loading ? <HomeSkeleton /> : error ? <CatalogStatus error={error} retry={retry} /> : <>
         <MovieGrid title="Featured Movies" items={movies} viewAllLink="/movies" />
         <MovieGrid title="Featured Series" items={series} viewAllLink="/series" />

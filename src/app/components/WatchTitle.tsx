@@ -13,9 +13,6 @@ import { UpcomingBadge } from "./UpcomingBadge";
 import { STREAMING_SERVERS, SERVER_STORAGE_KEY, getStreamingServer } from "@/app/data/streaming";
 import { addToHistory } from "@/app/data/saved-titles";
 import { SaveTitleButton } from "./SaveTitleButton";
-import { formatTime, readPlayback, savePlayback } from "../data/playback";
-import { SavePosition } from "./SavePosition";
-
 import { useMounted } from "./useMounted";
 
 export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "series" }) {
@@ -27,12 +24,7 @@ export default function WatchTitle({ kind = "movie" }: { kind?: "movie" | "serie
 
 function WatchContent({ id, kind }: { id: string; kind: "movie" | "series" }) {
   const { data, error, loading, retry } = useCatalog<{ movie: Movie }>(`/api/catalog?id=${encodeURIComponent(id)}&kind=${kind}`);
-  const [resumeAt, setResumeAt] = useState(() => {
-    if (kind !== "movie") return 0;
-    return readPlayback().find(entry => String(entry.id) === id)?.seconds ?? 0;
-  });
   const [activeServer, setActiveServer] = useState(() => {
-    if (resumeAt) return "vidcore";
     try { return getStreamingServer(localStorage.getItem(SERVER_STORAGE_KEY)).id; }
     catch { return STREAMING_SERVERS[0].id; }
   });
@@ -59,19 +51,8 @@ function WatchContent({ id, kind }: { id: string; kind: "movie" | "series" }) {
     </header>
 
     <div className="md:px-6">
-      {resumeAt > 0 && <div className="mx-4 mb-3 flex flex-wrap items-center gap-3 text-sm md:mx-0">
-        <span>{server.id === "vidcore" ? "Resuming at" : "Saved position"} {formatTime(resumeAt)}</span>
-        <button type="button" className="min-h-11 rounded-lg border border-primary/30 px-4 font-semibold hover:bg-primary/10"
-          onClick={() => {
-            window.dispatchEvent(new Event("fellaflix:save-position"));
-            savePlayback(movie, 0);
-            setResumeAt(0);
-          }}>Start over</button>
-      </div>}
       {kind === "series" ? <SeriesPlayer key={id} movie={movie} server={server} onNext={nextServer} /> :
-        <FellaPlayer key={`${id}-${resumeAt}`} id={id} title={movie.title} server={server} onNext={nextServer}
-          movie={movie} resumeAt={resumeAt} />}
-      {kind === "movie" && <SavePosition key={`${id}-${resumeAt}`} movie={movie} />}
+        <FellaPlayer key={id} id={id} title={movie.title} server={server} onNext={nextServer} />}
     </div>
 
     <section aria-label="Player selection" className="mx-4 md:mx-6 mt-4 rounded-2xl border border-primary/20 bg-card p-4">
