@@ -51,7 +51,7 @@ export function GenreDropdown({ allGenres, selectedGenres, onChange }: {
             <input type="checkbox" checked={selectedGenres.includes(genre)} onChange={() => toggle(genre)}
               className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
             <span aria-hidden="true" className="grid size-5 place-items-center rounded border border-primary peer-checked:bg-primary peer-checked:text-background peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2">
-              {selectedGenres.includes(genre) && "✓"}
+              {selectedGenres.includes(genre) && <i className="fa-solid fa-check text-xs leading-none" />}
             </span>
           </span>
           <span className="text-sm select-none wrap-anywhere">{genre}</span>

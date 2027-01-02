@@ -42,7 +42,7 @@ function SeasonPlayer({ id, title, season, episodeNumber, setEpisodeNumber, serv
       <WatchDropdown label="Episode" id="episode-dropdown" options={episodes.map(item => ({ value: item.episode_number, label: `${item.episode_number}. ${item.name}` }))}
         selectedValue={episode.episode_number} onSelect={setEpisodeNumber} />
       {next && <button className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-3 text-sm font-semibold text-background"
-        onClick={() => setEpisodeNumber(next.episode_number)}>Next episode <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>}
+        onClick={() => setEpisodeNumber(next.episode_number)}>Next episode <i className="fa-solid fa-forward" aria-hidden="true" /></button>}
     </div>
     <FellaPlayer key={`${id}-${season}-${episode.episode_number}`} id={id} title={`${title} — S${season} E${episode.episode_number}`}
       season={season} episode={episode.episode_number} server={server} onNext={onNext} />

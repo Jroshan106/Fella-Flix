@@ -43,7 +43,10 @@ function WatchContent({ id, kind }: { id: string; kind: "movie" | "series" }) {
 
   return <div data-watch-page className="w-full min-w-0 max-w-7xl mx-auto py-4 md:py-8 wrap-anywhere">
     <header className="px-4 md:px-6 mb-4">
-      <Link href={kind === "series" ? "/series" : "/movies"} className="inline-flex items-center gap-2 min-h-11 text-sm text-foreground/70 hover:text-primary"><i className="fa-solid fa-arrow-left" aria-hidden="true" />{kind === "series" ? "All series" : "All movies"}</Link>
+      <Link href={kind === "series" ? "/series" : "/movies"} className="inline-flex items-center gap-2 min-h-11 text-sm text-foreground/70 hover:text-primary">
+        <i className="fa-solid fa-circle-arrow-left" aria-hidden="true" />
+        {kind === "series" ? "All series" : "All movies"}
+      </Link>
       <h1 className="text-2xl sm:text-4xl font-black leading-tight mt-1">{movie.title}</h1>
       <div className="mt-3"><SaveTitleButton movie={movie} /></div>
       <p className="mt-2 text-sm text-foreground/65">{movie.release_date.slice(0, 4) || "Date TBA"} · {kind === "series" ? "TV series" : "Movie"} · ★ {movie.vote_average.toFixed(1)}</p>
