@@ -27,8 +27,8 @@ export default function CatalogBrowser({ kind = "movie", initialQuery = "", init
   return <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-8 lg:px-12 2xl:px-16">
     <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-6">
       <div className="border-l-4 border-primary pl-4">
-        <h1 className="text-3xl font-black md:text-4xl">{kind === "series" ? "Series" : initialQuery ? "Search Results" : "Movies"}</h1>
-        <p className="mt-2 text-foreground/70">{kind === "series" ? "Discover and search TV series on TMDB" : "Discover and search movies on TMDB"}</p>
+        <h1 className="text-3xl font-black md:text-4xl">{kind === "series" ? "Series & Animes" : initialQuery ? "Search Results" : "Movies"}</h1>
+        <p className="mt-2 text-foreground/70">{kind === "series" ? "Discover and search TV series & Animes" : "Discover and search movies"}</p>
       </div>
       <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center">
         {!query.trim() && genreList.length > 0 && <GenreDropdown allGenres={genreList.map(genre => genre.name)}

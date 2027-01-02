@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageSquare, ArrowRight, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { submitRequest } from "../actions";
 
@@ -32,7 +31,7 @@ export default function RequestMovie() {
       >
         <div className="text-center mb-8">
           <div className="w-16 h-16 bg-background rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
-            <MessageSquare className="w-8 h-8 text-primary" />
+            <i aria-hidden="true" className="fa-solid fa-message text-3xl text-primary" />
           </div>
           <h1 className="text-3xl font-bold text-card-foreground mb-2">Request a Movie</h1>
           <p className="text-card-foreground/70 text-sm">
@@ -46,7 +45,7 @@ export default function RequestMovie() {
             animate={{ opacity: 1 }} 
             className="text-center py-6"
           >
-            <CheckCircle2 className="w-16 h-16 text-green-500 mx-auto mb-4" />
+            <i aria-hidden="true" className="fa-solid fa-circle-check block text-6xl text-green-500 mx-auto mb-4" />
             <h2 className="text-xl font-bold text-foreground mb-2">Request Received!</h2>
             <p className="text-foreground/70 text-sm mb-6">Our admins have been notified and will look into adding it soon.</p>
             <button 
@@ -91,7 +90,7 @@ export default function RequestMovie() {
               className="w-full flex items-center justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-background bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all group disabled:opacity-50"
             >
               {isSubmitting ? "Submitting..." : "Submit Request"}
-              {!isSubmitting && <ArrowRight className="ml-2 w-4 h-4 transform group-hover:translate-x-1 transition-transform" />}
+              {!isSubmitting && <i aria-hidden="true" className="fa-solid fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform" />}
             </button>
           </form>
         )}

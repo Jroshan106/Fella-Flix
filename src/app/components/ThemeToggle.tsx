@@ -1,6 +1,5 @@
 ﻿import { useTheme } from "next-themes";
 import { useMounted } from "./useMounted";
-import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -17,10 +16,10 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
     >
       <div className={`absolute motion-safe:transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'}`}>
-        <Moon className="w-5 h-5 text-primary" />
+        <i aria-hidden="true" className="fa-solid fa-moon text-xl text-primary" />
       </div>
       <div className={`absolute motion-safe:transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] ${!isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50'}`}>
-        <Sun className="w-5 h-5 text-[#ffa500]" />
+        <i aria-hidden="true" className="fa-solid fa-sun text-xl text-[#ffa500]" />
       </div>
     </button>
   );

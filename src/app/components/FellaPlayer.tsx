@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { LoaderCircle, Maximize, Minimize, RefreshCw, SkipForward } from "lucide-react";
 import { getMovieEmbedUrl, getSeriesEmbedUrl, PLAYER_SANDBOX, type StreamingServer } from "@/app/data/streaming";
 
 export default function FellaPlayer({ id, title, server, onNext, season, episode }: {
@@ -69,10 +68,10 @@ export default function FellaPlayer({ id, title, server, onNext, season, episode
     </div>
     <div className="flex shrink-0 items-center gap-1 px-2 py-1.5 pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] bg-zinc-950 border-t border-white/10 pb-[max(0.375rem,env(safe-area-inset-bottom))]">
       <div className="min-w-0 flex-1 px-1 md:px-2"><p className="hidden text-[10px] uppercase tracking-wider text-white/45 min-[360px]:block">FellaFLIX Player</p><p className="truncate text-xs font-semibold text-[#8fba96]">{server.name}</p></div>
-      <button onClick={reload} aria-label="Reload player" title="Reload player" className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary"><RefreshCw size={18} /></button>
-      <button onClick={onNext} className="min-h-11 min-w-11 flex items-center justify-center gap-1.5 px-2 sm:px-3 rounded-lg text-xs font-semibold hover:bg-white/10"><SkipForward size={18} /><span className="sr-only min-[360px]:not-sr-only">Next server</span></button>
+      <button onClick={reload} aria-label="Reload player" title="Reload player" className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary"><i aria-hidden="true" className="fa-solid fa-rotate-right text-lg" /></button>
+      <button onClick={onNext} className="min-h-11 min-w-11 flex items-center justify-center gap-1.5 px-2 sm:px-3 rounded-lg text-xs font-semibold hover:bg-white/10"><i aria-hidden="true" className="fa-solid fa-forward-step text-lg" /><span className="sr-only min-[360px]:not-sr-only">Next server</span></button>
       <button ref={expandButton} onClick={toggleExpanded} aria-label={expanded ? "Close expanded player" : "Expand player"} title={expanded ? "Close expanded player" : "Expand player"}
-        className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary">{expanded ? <Minimize size={19} /> : <Maximize size={19} />}</button>
+        className="min-w-11 min-h-11 flex items-center justify-center rounded-lg hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-primary"><i aria-hidden="true" className={`fa-solid ${expanded ? "fa-compress" : "fa-expand"} text-lg`} /></button>
     </div>
   </div>;
 }
@@ -94,7 +93,7 @@ function PlayerVideo({ url, title, serverName }: {
         title={`${title} — ${serverName} player`} onLoad={() => { setLoaded(true); setSlow(false); }} /> :
         <p role="alert" className="p-3 text-center text-sm md:p-6">This title or episode is invalid. Return to browsing and select a title.</p>}
       {url && !loaded && <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 text-center text-sm" role="status">
-        <LoaderCircle aria-hidden="true" className="size-8 motion-safe:animate-spin text-[#8fba96]" />
+        <i aria-hidden="true" className="fa-solid fa-circle-notch text-3xl motion-safe:animate-spin text-[#8fba96]" />
         {slow ? "Still connecting. Try Reload or Next server below." : `Opening ${serverName}…`}
       </div>}
   </>;

@@ -1,7 +1,6 @@
 "use client";
 
 import Link, { useLinkStatus } from "next/link";
-import { LoaderCircle } from "lucide-react";
 import type { ReactNode } from "react";
 
 function OpeningStatus({ inline }: { inline: boolean }) {
@@ -11,7 +10,7 @@ function OpeningStatus({ inline }: { inline: boolean }) {
   return <span role="status" className={inline
     ? "absolute inset-0 flex items-center justify-center gap-2 rounded-xl bg-primary text-background"
     : "absolute inset-0 z-20 flex items-center justify-center gap-2 bg-black/75 text-sm font-semibold text-white"}>
-    <LoaderCircle aria-hidden="true" size={20} className="motion-safe:animate-spin" />
+    <i aria-hidden="true" className="fa-solid fa-circle-notch text-xl motion-safe:animate-spin" />
     Opening…
   </span>;
 }

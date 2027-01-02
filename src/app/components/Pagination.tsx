@@ -36,7 +36,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: { currentP
           disabled={currentPage === 1}
           type="button" 
           className="min-h-11 min-w-11 py-2 px-2.5 inline-flex justify-center items-center gap-x-2 text-sm rounded-lg border border-transparent text-foreground hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 disabled:pointer-events-none" aria-label="Previous">
-          <svg className="shrink-0 w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          <i aria-hidden="true" className="fa-solid fa-chevron-left text-xs" />
           <span className="sr-only">Previous</span>
         </button>
         <span className="px-3 text-sm tabular-nums md:hidden" aria-live="polite">
@@ -73,7 +73,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: { currentP
           type="button" 
           className="min-h-11 min-w-11 py-2 px-2.5 inline-flex justify-center items-center gap-x-2 text-sm rounded-lg border border-transparent text-foreground hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 disabled:pointer-events-none" aria-label="Next">
           <span className="sr-only">Next</span>
-          <svg className="shrink-0 w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          <i aria-hidden="true" className="fa-solid fa-chevron-right text-xs" />
         </button>
       </nav>
     </div>

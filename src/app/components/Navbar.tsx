@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useTheme } from "next-themes";
-import { Search, Home, Film, Tv, History, Bookmark } from "lucide-react";
 import { useState } from "react";
 import { useMounted } from "./useMounted";
 import { motion } from "framer-motion";
@@ -10,11 +9,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { href: "/", label: "Home", icon: Home },
-  { href: "/movies", label: "Movies", icon: Film },
-  { href: "/series", label: "Series", icon: Tv },
-  { href: "/history", label: "History", icon: History },
-  { href: "/watch-later", label: "Watch Later", icon: Bookmark },
+  { href: "/", label: "Home", icon: "fa-house" },
+  { href: "/movies", label: "Movies", icon: "fa-film" },
+  { href: "/series", label: "Series", icon: "fa-tv" },
+  { href: "/history", label: "History", icon: "fa-clock-rotate-left" },
+  { href: "/watch-later", label: "Watch Later", icon: "fa-bookmark" },
 ];
 
 export function Navbar() {
@@ -59,7 +58,7 @@ export function Navbar() {
               {showSearch && <form onSubmit={handleSearch} className="relative flex min-w-0 flex-1 justify-center">
                 <div className="relative w-full max-w-xs">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <Search className="h-4 w-4 text-foreground/40" />
+                    <i aria-hidden="true" className="fa-solid fa-magnifying-glass text-foreground/40" />
                   </div>
                   <input
                     type="search" aria-label="Search movies and series"
@@ -102,7 +101,7 @@ export function Navbar() {
         </div>
         {showSearch && <form onSubmit={handleSearch} className="relative mt-3 w-full">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-              <Search className="h-4 w-4 text-foreground/40" />
+              <i aria-hidden="true" className="fa-solid fa-magnifying-glass text-foreground/40" />
             </div>
             <input
               type="search" aria-label="Search movies and series"
@@ -121,10 +120,10 @@ export function Navbar() {
         className="md:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50"
       >
         <div className="bg-card/90 backdrop-blur-xl border border-primary/30 rounded-2xl p-1 grid grid-cols-5 gap-1 items-center shadow-[0_8px_30px_rgb(0,0,0,0.12)] shadow-primary/20">
-          {links.map(({ href, label, icon: Icon }) => (
+          {links.map(({ href, label, icon }) => (
             <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} aria-label={label}
               className="flex h-12 min-w-0 flex-col items-center justify-center rounded-xl text-foreground/60 hover:bg-primary/5 hover:text-primary aria-[current=page]:bg-primary/20 aria-[current=page]:text-primary">
-              <Icon className="mb-1 size-5" aria-hidden="true" />
+              <i className={`fa-solid ${icon} mb-1 text-lg`} aria-hidden="true" />
               <span className="text-[11px] font-medium">{href === "/watch-later" ? "Later" : label}</span>
             </Link>
           ))}

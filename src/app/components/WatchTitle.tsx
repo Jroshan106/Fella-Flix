@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { WatchDropdown } from "./WatchDropdown";
 import type { Movie } from "@/app/data/movies";
 import { useCatalog } from "./useCatalog";
 import { CatalogStatus, WatchLoading } from "./CatalogStatus";
@@ -43,7 +43,7 @@ function WatchContent({ id, kind }: { id: string; kind: "movie" | "series" }) {
 
   return <div data-watch-page className="w-full min-w-0 max-w-7xl mx-auto py-4 md:py-8 wrap-anywhere">
     <header className="px-4 md:px-6 mb-4">
-      <Link href={kind === "series" ? "/series" : "/movies"} className="inline-flex items-center gap-2 min-h-11 text-sm text-foreground/70 hover:text-primary"><ArrowLeft size={17} />{kind === "series" ? "All series" : "All movies"}</Link>
+      <Link href={kind === "series" ? "/series" : "/movies"} className="inline-flex items-center gap-2 min-h-11 text-sm text-foreground/70 hover:text-primary"><i className="fa-solid fa-arrow-left" aria-hidden="true" />{kind === "series" ? "All series" : "All movies"}</Link>
       <h1 className="text-2xl sm:text-4xl font-black leading-tight mt-1">{movie.title}</h1>
       <div className="mt-3"><SaveTitleButton movie={movie} /></div>
       <p className="mt-2 text-sm text-foreground/65">{movie.release_date.slice(0, 4) || "Date TBA"} · {kind === "series" ? "TV series" : "Movie"} · ★ {movie.vote_average.toFixed(1)}</p>
@@ -56,10 +56,12 @@ function WatchContent({ id, kind }: { id: string; kind: "movie" | "series" }) {
     </div>
 
     <section aria-label="Player selection" className="mx-4 md:mx-6 mt-4 rounded-2xl border border-primary/20 bg-card p-4">
-      <label htmlFor="streaming-server" className="block text-sm font-semibold mb-2">Video server</label>
-      <select id="streaming-server" value={server.id} onChange={event => changeServer(event.target.value)} className="md:hidden block w-full min-h-12 rounded-xl border border-primary/30 bg-background px-3 text-foreground">
-        {STREAMING_SERVERS.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
-      </select>
+      <div className="md:hidden">
+        <WatchDropdown id="streaming-server" label="Video server"
+          options={STREAMING_SERVERS.map(item => ({ value: item.id, label: item.name }))}
+          selectedValue={server.id} onSelect={changeServer} />
+      </div>
+      <p className="mb-2 hidden text-sm font-semibold md:block">Video server</p>
       <div className="hidden md:flex flex-wrap gap-2" role="group" aria-label="Video server">
         {STREAMING_SERVERS.map(item => <button key={item.id} aria-pressed={server.id === item.id} onClick={() => changeServer(item.id)}
           className={`min-h-11 px-4 rounded-xl text-sm font-semibold transition-colors ${server.id === item.id ? "bg-primary text-background" : "bg-background text-foreground hover:bg-primary/15"}`}>{item.name}</button>)}

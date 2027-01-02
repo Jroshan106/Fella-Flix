@@ -7,7 +7,6 @@ import type { Movie } from "./data/movies";
 import { useCatalog } from "./components/useCatalog";
 import { CatalogStatus } from "./components/CatalogStatus";
 import { HomeSkeleton } from "./components/CatalogSkeleton";
-import { ArrowRight, Star, PlayCircle } from "lucide-react";
 import Image from "next/image";
 import { UpcomingBadge } from "./components/UpcomingBadge";
 import { TitleGrid } from "./components/TitleGrid";
@@ -19,7 +18,7 @@ const MovieGrid = ({ title, items, viewAllLink }: { title: string, items: Movie[
       <h2 className="text-2xl font-bold text-foreground tracking-tight md:text-3xl">{title}</h2>
       {viewAllLink && (
         <Link href={viewAllLink} className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-primary hover:underline">
-          View All <ArrowRight aria-hidden="true" size={16} />
+          View All <i aria-hidden="true" className="fa-solid fa-arrow-right" />
         </Link>
       )}
     </div>
@@ -73,7 +72,7 @@ function FeaturedBanner({ movies, reduceMotion }: { movies: Movie[]; reduceMotio
               transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
               className="flex flex-wrap items-center gap-2 text-sm text-white/90 font-medium md:gap-4 md:text-base"
             >
-              <span className="flex items-center text-primary"><Star className="w-5 h-5 mr-1 fill-current" /> {movie.vote_average.toFixed(1)}</span>
+              <span className="flex items-center text-primary"><i aria-hidden="true" className="fa-solid fa-star text-xl mr-1" /> {movie.vote_average.toFixed(1)}</span>
               <span>{movie.release_date.split('-')[0]}</span>
               <span className="px-2 py-1 bg-primary/20 text-primary border border-primary/30 rounded text-xs uppercase tracking-wider">{movie.type}</span>
               <UpcomingBadge releaseDate={movie.release_date} kind={movie.type} />
@@ -85,7 +84,7 @@ function FeaturedBanner({ movies, reduceMotion }: { movies: Movie[]; reduceMotio
               className="mt-4 md:mt-6"
             >
               <WatchLink inline href={`/watch/${movie.id}`} className="inline-flex items-center px-8 py-3 bg-primary text-background font-bold rounded-xl hover:bg-primary/90 hover:scale-105 transition-all shadow-lg shadow-primary/30">
-                <PlayCircle className="w-5 h-5 mr-2" /> Watch Now
+                <i aria-hidden="true" className="fa-solid fa-circle-play text-xl mr-2" /> Watch Now
               </WatchLink>
             </motion.div>
           </div>
@@ -119,7 +118,7 @@ export default function Home() {
       {!loading && !error && <FeaturedBanner movies={movies} reduceMotion={reduceMotion} />}
       {loading ? <HomeSkeleton /> : error ? <CatalogStatus error={error} retry={retry} /> : <>
         <MovieGrid title="Featured Movies" items={movies} viewAllLink="/movies" />
-        <MovieGrid title="Featured Series" items={series} viewAllLink="/series" />
+        <MovieGrid title="Featured Series & Animes" items={series} viewAllLink="/series" />
       </>}
       
       <div className="flex flex-col md:flex-row justify-center items-center gap-4 mt-8">

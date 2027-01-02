@@ -1,6 +1,7 @@
 "use client";
 
 import { TitleGrid } from "./TitleGrid";
+import Image from "next/image";
 import { SavedTitlesSkeleton } from "./CatalogSkeleton";
 import type { Movie } from "../data/movies";
 import { useEffect, useState } from "react";
@@ -32,7 +33,11 @@ export function SavedTitlesPage({ title, storageKey, removable = false }: { titl
     <h1 className="mb-7 text-3xl font-black">{title}</h1>
     {!items ? <SavedTitlesSkeleton /> : items.length ?
       <TitleGrid items={items} saved onRemove={removable && storageKey === HISTORY_KEY ? remove : undefined} /> :
-      <p className="rounded-xl border border-primary/20 bg-card p-8 text-center text-foreground/70">Nothing saved here yet.</p>}
+      <div className="flex flex-col items-center gap-5 rounded-2xl bg-black px-4 py-8 text-center">
+        <Image src="/images/empty-library.png" alt="" width={800} height={992}
+          sizes="(max-width: 320px) 80vw, 256px" className="h-auto w-full max-w-64 rounded-xl" />
+        <p className="text-2xl font-bold text-white">Nothing here</p>
+      </div>}
   </section>;
 }
 

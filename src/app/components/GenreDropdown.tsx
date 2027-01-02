@@ -36,10 +36,8 @@ export function GenreDropdown({ allGenres, selectedGenres, onChange }: {
     <button ref={buttonRef} type="button" onClick={() => setIsOpen(value => !value)} aria-expanded={isOpen} aria-controls={panelId}
       className="w-full min-h-11 py-2.5 px-4 inline-flex justify-between items-center gap-2 text-sm font-medium rounded-xl bg-card border border-primary/30 text-foreground shadow-sm hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
       <span className="truncate">{selectedGenres.length ? `${selectedGenres.length} Selected` : "All Genres"}</span>
-      <motion.svg aria-hidden="true" animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}
-        className="h-3 w-3 shrink-0" viewBox="0 0 16 16" fill="none">
-        <path d="M2 5L8.16086 10.6869C8.35239 10.8637 8.64761 10.8637 8.83914 10.6869L15 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      </motion.svg>
+      <motion.i aria-hidden="true" animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: reducedMotion ? 0 : 0.2 }}
+        className="fa-solid fa-chevron-down shrink-0 text-xs" />
     </button>
     <AnimatePresence>
       {isOpen && <motion.div key="genres" id={panelId} role="group" aria-label="Genres"
